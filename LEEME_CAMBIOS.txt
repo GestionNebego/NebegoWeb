@@ -1,0 +1,20 @@
+CAMBIOS SEO nebego.com - 23/11/2026 (preparado por Claude, pendiente de revisar y subir)
+
+Qué cambia
+1. Portada: H1 "Instaladora eléctrica en Navarra desde 2000" bajo el logo (texto blanco).
+2. Botones "+ info", "Conócenos" y "Ver nuestros proyectos": ahora son enlaces reales (mismo aspecto).
+3. Página nueva /preguntas-frecuentes/ (ya existía en el código, ahora se publica). El pie enlaza a ella (antes a /blog/).
+4. Página nueva /servicio-mantenimiento/: mantenimiento eléctrico y fotovoltaico, inspecciones periódicas, emergencias, boletines. Sin mantenimiento de PCI. Con formulario.
+5. /servicio-recarga/ ampliada (unas 950 palabras): garajes comunitarios, viviendas, empresas, proceso, legalización, ayudas (Plan Tximista, sin cifras), 5 preguntas frecuentes y formulario. "aparcamientos" pasa a "garajes".
+6. /servicios/: tarjetas en 3 columnas, quinta tarjeta "Mantenimiento y revisiones" y mención a boletines, certificados y memorias técnicas.
+7. Artículo del garaje comunitario reescrito (unas 800 palabras, fecha 23 NOV 2026). Los artículos de ayudas, cuadro de calderas y frontón enlazan a su servicio concreto.
+8. Datos para Google (JSON-LD): horario lunes a viernes de 8:00 a 16:00.
+9. Sitemap: 19 URL.
+
+Formularios: los de las páginas de recarga y mantenimiento llegan a contacto@nebego.com con asunto "Nueva solicitud — Web — Recarga VE" o "— Mantenimiento" (para contarlos por origen).
+
+Cómo subirlo
+- Descomprimir y subir TODO el contenido a la raíz del repositorio GitHub (rama main), sustituyendo los archivos.
+- El archivo assets/app.5902dd3642.js es el nuevo. Los antiguos assets/app.*.js ya no se usan: se pueden borrar en GitHub (no hacen daño si se quedan).
+- Este LEEME no hace falta subirlo.
+- Tras publicar: Search Console > Inspección de URL > solicitar indexación de portada, /servicio-mantenimiento/, /servicio-recarga/, /preguntas-frecuentes/ y el artículo del garaje. Reenviar sitemap.

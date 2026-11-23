@@ -162,6 +162,7 @@ body{background:#FFFFFF;color:#1A2332;font-family:'Poppins',sans-serif;}
 a{text-decoration:none;color:inherit;}
 input,textarea{font-family:'Poppins',sans-serif;outline:none;border:none;background:transparent;}
 @keyframes fup{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media(min-width:821px) and (max-width:1100px){.dcol3{grid-template-columns:repeat(2,1fr)!important}}
 @media(max-width:820px){.dcol{grid-template-columns:1fr!important}.flip{direction:ltr!important}}
 @media(max-width:1020px){.dnav{display:none!important}.mnb{display:flex!important}}
 .dnav button,.dnav a{white-space:nowrap}
@@ -323,6 +324,7 @@ function Hero(){
         <img src={imgNebego} alt="NEBEGO"
           style={{height:"clamp(42px,9vw,135px)",width:"auto",display:"block",
             filter:"drop-shadow(0 4px 24px rgba(0,0,0,.4))"}}/>
+        <h1 className="b" style={{flexBasis:"100%",textAlign:"center",margin:"clamp(8px,2vh,20px) 0 0",fontSize:"clamp(1.15rem,2.2vw,1.75rem)",fontWeight:600,color:C.white,letterSpacing:".01em",textShadow:"0 2px 14px rgba(0,0,0,.55)"}}>Instaladora eléctrica en Navarra desde 2000</h1>
       </div>
     </section>
   );
@@ -382,7 +384,7 @@ function Services(){
   const areas=[
     {t:"Instalaciones eléctricas",img:IMG.instelec,
       icon:(<svg {...ic}><path d="M24 5V43"/><path d="M14 43 24 5 34 43"/><path d="M16.5 36H31.5"/><path d="M18.5 28H29.5"/><path d="M11 20H37"/><path d="M15 13H33"/><path d="M20 20v4M28 20v4"/></svg>),
-      d:"Instalaciones de baja, media y alta tensión, cuadros de distribución, iluminación, alumbrado público y reformas. Como instaladores autorizados (IBTE 0273 / LAT-0273), ejecutamos y legalizamos cada instalación conforme a normativa."},
+      d:"Instalaciones de baja, media y alta tensión, cuadros de distribución, iluminación, alumbrado público y reformas. Como instaladores autorizados (IBTE 0273 / LAT-0273), ejecutamos y legalizamos cada instalación conforme a normativa. También boletines, certificados de instalación y memorias técnicas."},
     {t:"PCI y Telecomunicaciones",img:IMG.telecom,
       icon:(<svg {...ic}><circle cx="24" cy="13" r="2.5"/><path d="M24 15.5V42"/><path d="M17 42 24 22 31 42"/><path d="M19.5 34H28.5"/><path d="M30 8a9 9 0 0 1 0 11"/><path d="M34 5a14 14 0 0 1 0 17"/><path d="M18 8a9 9 0 0 0 0 11"/><path d="M14 5a14 14 0 0 0 0 17"/></svg>),
       d:"Protección contra incendios (detección y alarma) e infraestructuras de telecomunicaciones: cableado estructurado, fibra, CCTV y domótica. Empresa habilitada en PCI (EIPCI-0167) e instaladora de telecomunicaciones (nº 8052)."},
@@ -391,12 +393,15 @@ function Services(){
       d:"Instalaciones de autoconsumo fotovoltaico para vivienda, comunidad, empresa e industria. Diseño, montaje y legalización de la instalación, con soluciones orientadas al ahorro y la eficiencia energética."},
     {t:"Puntos de recarga de vehículo eléctrico",img:IMG.recarga,
       icon:(<svg {...ic}><rect x="13" y="5" width="18" height="38" rx="2.5"/><path d="M13 14h18"/><path d="M24 19 20 28h4l-2 8"/><path d="M31 13h3a2 2 0 0 1 2 2v8a2.5 2.5 0 0 0 5 0v-6"/></svg>),
-      d:"Instalación de puntos de recarga para vehículo eléctrico en viviendas, comunidades, empresas y aparcamientos, con sus protecciones, gestión de carga y legalización de la instalación."},
+      d:"Instalación de puntos de recarga para coche eléctrico en garajes comunitarios, viviendas y empresas, con sus protecciones, gestión de carga y legalización de la instalación."},
+    {t:"Mantenimiento y revisiones",img:imgNovRevision,
+      icon:(<svg {...ic}><path d="M24 6 9 12v11c0 9.5 6.4 16.6 15 19 8.6-2.4 15-9.5 15-19V12Z"/><path d="m17.5 24 4.5 4.5 8.5-9"/></svg>),
+      d:"Mantenimiento de instalaciones eléctricas y placas solares, preparación de la inspección periódica de garajes y comunidades, alumbrado de emergencia, boletines, certificados y memorias técnicas."},
   ];
   return (
     <section id="servicios" style={{background:C.white,padding:"clamp(5rem,9vw,9rem) clamp(1rem,4vw,2.8rem)",borderTop:`1px solid ${C.grayLight}`}}>
       <div style={{maxWidth:1280,margin:"0 auto"}}>
-        <div style={{display:"grid",gridTemplateColumns:"repeat(2,1fr)",gap:"clamp(3rem,5vw,4.5rem) clamp(2rem,4vw,3.5rem)"}} className="dcol">
+        <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:"clamp(2.5rem,4vw,3.5rem) clamp(1.5rem,3vw,2.5rem)"}} className="dcol dcol3">
           {areas.map((a,i)=>(
             <V key={i} d={`d${(i%3)+1}`}>
               <div style={{display:"flex",flexDirection:"column",height:"100%"}}>
@@ -409,11 +414,11 @@ function Services(){
                 <div style={{marginBottom:11}}>{a.icon}</div>
                 <h3 className="b" style={{fontSize:"1.2rem",fontWeight:700,color:C.blue,lineHeight:1.25,marginBottom:12,letterSpacing:"-.01em"}}>{a.t}</h3>
                 <p style={{fontSize:13.5,color:C.grayText,lineHeight:1.8,marginBottom:20,flex:1}}>{a.d}</p>
-                <button onClick={()=>go(["servicio-electricas","servicio-telecom","servicio-renovables","servicio-recarga"][i])}
-                  style={{alignSelf:"flex-start",fontSize:12,fontWeight:700,letterSpacing:".04em",background:C.blue,color:C.white,
+                <a {...linkProps(["servicio-electricas","servicio-telecom","servicio-renovables","servicio-recarga","servicio-mantenimiento"][i])}
+                  style={{display:"inline-block",alignSelf:"flex-start",fontSize:12,fontWeight:700,letterSpacing:".04em",background:C.blue,color:C.white,
                     padding:"9px 20px",borderRadius:3,border:"none",cursor:"pointer",fontFamily:"inherit",transition:"background .2s"}}
                   onMouseEnter={e=>e.currentTarget.style.background=C.blueDark}
-                  onMouseLeave={e=>e.currentTarget.style.background=C.blue}>+ info</button>
+                  onMouseLeave={e=>e.currentTarget.style.background=C.blue}>+ info</a>
               </div>
             </V>
           ))}
@@ -933,7 +938,7 @@ function CtaBanner() {
   );
 }
 
-function Contact() {
+function Contact({asunto,titulo,intro}={}) {
   const [form,setForm] = useState({nombre:"",empresa:"",email:"",telefono:"",mensaje:""});
   const [sent,setSent] = useState(false);
   const h = e => setForm({...form,[e.target.name]:e.target.value});
@@ -947,7 +952,7 @@ function Contact() {
     try{
       const fd=new FormData();
       fd.append("access_key",WEB3FORMS_KEY);
-      fd.append("subject",novedades?"Nueva solicitud de presupuesto (+ alta novedades) — web Nebego":"Nueva solicitud de presupuesto — web Nebego");
+      const asu=asunto?"Nueva solicitud — Web — "+asunto:"Nueva solicitud de presupuesto — web Nebego"; fd.append("subject",novedades?asu+" (+ alta novedades)":asu);
       fd.append("from_name","Web Nebego");
       fd.append("Nombre",form.nombre); fd.append("Empresa",form.empresa);
       fd.append("Email",form.email); fd.append("Teléfono",form.telefono);
@@ -972,14 +977,14 @@ function Contact() {
               <div style={{width:34,height:3,background:C.blue,borderRadius:2}}/>
             </div>
             <h2 className="b" style={{fontSize:"clamp(1.6rem,2.8vw,2.5rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em"}}>
-              Hablemos de su proyecto.
+              {titulo||"Hablemos de su proyecto."}
             </h2>
           </div>
         </V>
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:"clamp(2.5rem,6vw,6rem)",alignItems:"start"}} className="dcol">
           <V c="revL">
             <p style={{fontSize:15,color:C.grayText,lineHeight:1.85,marginBottom:36}}>
-              Cuéntanos tu proyecto. Te asesoramos sin compromiso.
+              {intro||"Cuéntanos tu proyecto. Te asesoramos sin compromiso."}
             </p>
             {[
               {l:"Teléfono",v:"948 236 434",href:"tel:+34948236434",icon:<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 2h4l1.5 4L6 7.5a11 11 0 004.5 4.5L12 9.5l4 1.5V15a2 2 0 01-2 2C6.48 17 1 11.52 1 4a2 2 0 012-2z" stroke={C.blue} strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/></svg>},
@@ -1271,7 +1276,7 @@ function EmpleoForm(){
 const LI="https://www.linkedin.com/feed/update/urn:li:activity:";
 const IG="https://www.instagram.com/p/";
 const ARTICULOS=[
-  {slug:"ayudas-navarra-coche-electrico-recarga",category:"Ayudas",date:"3 NOV 2026",image:"assets/blog-ayudas.jpg",fit:"contain",hero:imgRecarga,
+  {slug:"ayudas-navarra-coche-electrico-recarga",servicio:["Puntos de recarga para coche eléctrico","servicio-recarga"],category:"Ayudas",date:"3 NOV 2026",image:"assets/blog-ayudas.jpg",fit:"contain",hero:imgRecarga,
    title:"Nuevas ayudas en Navarra para el coche eléctrico y los puntos de recarga",
    excerpt:"Navarra ha anunciado 12,6 millones de euros en ayudas para el coche eléctrico y la recarga. Te contamos lo que se sabe y cómo prepararte.",
    redes:[["LinkedIn",LI+"7523301443127369729/"]],
@@ -1282,7 +1287,7 @@ const ARTICULOS=[
      {p:"Si estás pensando en poner un cargador en casa, en tu garaje o en tu empresa, es buen momento para ir preparando el estudio y el presupuesto. Así, cuando se abra la convocatoria, lo tendrás todo listo."},
      {p:"En Nebego instalamos y legalizamos puntos de recarga. Si quieres que lo veamos, escríbenos."},
    ]},
-  {slug:"orden-que-se-nota-cuadro-sala-calderas",category:"Trabajo terminado",date:"29 OCT 2026",image:"assets/blog-cuadro.jpg",fit:"contain",hero:imgInstElec,
+  {slug:"orden-que-se-nota-cuadro-sala-calderas",servicio:["Mantenimiento y revisiones de instalaciones","servicio-mantenimiento"],category:"Trabajo terminado",date:"29 OCT 2026",image:"assets/blog-cuadro.jpg",fit:"contain",hero:imgInstElec,
    title:"Orden que se nota: el cuadro de una sala de calderas",
    excerpt:"Cada circuito etiquetado, cada bomba con su protección y el cableado recogido y peinado. Un cuadro ordenado da menos sustos.",
    redes:[["Instagram",IG+"DfFOq2njeWu/"]],
@@ -1292,7 +1297,7 @@ const ARTICULOS=[
      {p:"Un cuadro ordenado se revisa antes, se amplía sin líos y da menos sustos."},
      {p:"¿Tu instalación necesita una puesta al día? Escríbenos y te la revisamos."},
    ]},
-  {slug:"renovamos-electricidad-fronton",category:"Obra",date:"29 OCT 2026",image:"assets/blog-fronton.jpg",fit:"contain",hero:imgPCI,
+  {slug:"renovamos-electricidad-fronton",servicio:["Instalaciones eléctricas","servicio-electricas"],category:"Obra",date:"29 OCT 2026",image:"assets/blog-fronton.jpg",fit:"contain",hero:imgPCI,
    title:"Renovamos la electricidad de un frontón en la Comarca de Pamplona",
    excerpt:"Suministro de reserva, cuadros nuevos, iluminación, detección de incendios y megafonía: así hemos renovado la instalación de un frontón.",
    redes:[["LinkedIn",LI+"7521551139327184897/"]],
@@ -1333,14 +1338,34 @@ const ARTICULOS=[
      {p:"Desde el año 2000, en Montajes Eléctricos Nebego hemos crecido proyecto a proyecto, manteniendo la misma forma de trabajar: compromiso, cercanía y responsabilidad."},
      {p:"En este vídeo te contamos un poco más sobre nuestra historia: de dónde venimos y cómo hemos llegado hasta aquí."},
    ]},
-  {slug:"punto-recarga-garaje-comunitario",category:"Vehículo eléctrico",date:"11 AGO 2026",image:imgNovRecarga,
+  {slug:"punto-recarga-garaje-comunitario",category:"Vehículo eléctrico",date:"23 NOV 2026",image:imgNovRecarga,servicio:["Puntos de recarga para coche eléctrico","servicio-recarga"],
    title:"Punto de recarga en un garaje comunitario: lo que hay que saber",
-   excerpt:"Instalar un cargador en un garaje comunitario es cada vez más habitual, pero no es tan sencillo como conectar un cable.",
+   excerpt:"Permisos, formas de hacerlo, qué miramos antes de dar precio y cómo se legaliza un punto de recarga en el garaje de tu comunidad en Navarra.",
    redes:[["Documento en LinkedIn",LI+"7492916005611159553/"],["Instagram",IG+"Db5pm2GDU8e/"]],
    content:[
-     {p:"Instalar un punto de recarga en un garaje comunitario es cada vez más habitual, pero no es tan sencillo como conectar un cable."},
-     {p:"Hay varios aspectos técnicos y de convivencia que hay que tener en cuenta para que la instalación funcione bien y sea segura. Te lo explicamos paso a paso en el documento que publicamos en LinkedIn."},
-     {p:"En Nebego instalamos y legalizamos puntos de recarga para viviendas, comunidades y empresas. ¡Anímate y hazlo con nosotros! Pide tu presupuesto sin compromiso."},
+     {p:"Tienes coche eléctrico, o estás pensando en comprarlo, y vives en un piso con garaje comunitario. La pregunta es siempre la misma: ¿puedo poner un cargador en mi plaza? La respuesta corta es que sí, y que la comunidad no te lo puede impedir si la plaza es tuya. Pero hay varias cosas que conviene saber antes de empezar para que la instalación sea segura, legal y no dé problemas con los vecinos."},
+     {h:"¿Necesito permiso de la comunidad?"},
+     {p:"Si la plaza es de tu propiedad, no necesitas que la junta lo apruebe. La Ley de Propiedad Horizontal solo te pide que lo comuniques a la comunidad antes de empezar la obra. Lo habitual es enviar un escrito al presidente o al administrador de fincas explicando qué se va a hacer y por dónde irá el cable."},
+     {p:"El coste de la instalación corre a tu cargo, igual que el consumo. Si la plaza es alquilada, necesitas la autorización del propietario."},
+     {h:"Las dos formas de hacerlo"},
+     {p:"Hay dos maneras de llevar la electricidad hasta tu plaza:"},
+     {list:["Desde tu contador. Se tira una línea desde tu contador, en el cuarto de contadores, hasta tu plaza. El consumo va directamente a tu factura de la luz. Es la opción más rápida cuando solo un vecino quiere cargar.","Con una instalación común para todo el garaje. La comunidad prepara una línea general que recorre el garaje y cada vecino conecta su cargador cuando lo necesite, con un contador propio para pagar lo que gasta. Cuesta más al principio, pero evita que el garaje se llene de cables y facilita que otros vecinos se sumen después."]},
+     {p:"Si en tu comunidad ya hay dos o tres vecinos con coche eléctrico, o se espera que los haya pronto, merece la pena plantear la instalación común en junta."},
+     {h:"Qué miramos antes de dar precio"},
+     {p:"Cada garaje es distinto, por eso siempre vamos a verlo antes de presupuestar. Nos fijamos en:"},
+     {list:["La distancia entre el cuarto de contadores y tu plaza, y por dónde puede ir el cable.","La potencia que tienes contratada y si hace falta ajustarla.","El estado del cuadro y de las protecciones.","Si el garaje tiene ventilación forzada, porque puede cambiar los trámites."]},
+     {h:"Garajes con ventilación forzada: por qué a veces hace falta un trámite previo"},
+     {p:"La normativa trata algunos garajes como lugares con riesgo de incendio, sobre todo los que tienen ventilación forzada. En esos casos, antes de legalizar un punto de recarga hay que comprobar que el garaje tiene la documentación que lo permite. Si esa documentación no existe o no se encuentra, puede hacer falta un trámite previo para el garaje."},
+     {p:"No es algo que tenga que resolver el vecino: lo revisamos nosotros al ver el garaje y te explicamos qué hace falta y cuánto puede tardar, antes de empezar la obra."},
+     {h:"Legalización: boletín y registro en Industria"},
+     {p:"Un punto de recarga no se puede dejar sin legalizar. Al terminar, como instaladores autorizados, emitimos el certificado de instalación (el boletín) con la documentación técnica y lo registramos en el Gobierno de Navarra. Ese registro es también el que te piden para solicitar ayudas."},
+     {h:"Qué puede hacer el administrador o el presidente"},
+     {p:"Si la comunidad quiere adelantarse, lo más práctico es estudiar una instalación común para todo el garaje. Preparamos una propuesta clara, con las opciones y lo que incluye cada una, para presentarla en junta. Así cada vecino sabe a qué atenerse y el garaje queda preparado para el futuro."},
+     {h:"Preguntas frecuentes"},
+     {p:"¿Puede la comunidad negarse? Si la plaza es tuya y lo has comunicado, no. Sí puede pedirte que la obra se haga bien y sin molestias para los demás."},
+     {p:"¿Y si quiero el cargador pero no tengo coche todavía? Se puede dejar hecha la línea hasta la plaza y poner el cargador más adelante."},
+     {p:"¿Hay ayudas? En Navarra existe el Plan Tximista Auto, y además hay deducciones fiscales por la instalación. Las condiciones cambian cada año: te informamos de lo que esté abierto cuando nos pidas presupuesto."},
+     {p:"Si quieres un punto de recarga en el garaje de tu comunidad, cuéntanos dónde está y vamos a verlo."},
    ]},
 ];
 
@@ -1382,6 +1407,9 @@ function ArticlePage({slug}){
             ? <h2 key={i} className="b" style={{fontSize:"clamp(1.25rem,2.2vw,1.65rem)",fontWeight:800,color:C.ink,letterSpacing:"-.01em",margin:"clamp(1.8rem,3.5vw,2.6rem) 0 12px"}}>{b.h}</h2>
             : b.list ? <ul key={i} style={{margin:"0 0 18px",paddingLeft:22}}>{b.list.map((t,k)=><li key={k} style={{fontSize:"clamp(1rem,1.4vw,1.1rem)",color:C.grayDark,lineHeight:1.8,marginBottom:6}}>{t}</li>)}</ul>
             : <p key={i} style={{fontSize:"clamp(1rem,1.4vw,1.1rem)",color:C.grayDark,lineHeight:1.95,marginBottom:16}}>{b.p}</p>
+          )}
+          {a.servicio && (
+            <p style={{fontSize:"clamp(1rem,1.4vw,1.1rem)",color:C.grayDark,lineHeight:1.9,margin:"clamp(1.2rem,2.5vw,1.8rem) 0 0"}}>Más información: <a {...linkProps(a.servicio[1])} style={{color:C.blue,fontWeight:700,textDecoration:"underline",textUnderlineOffset:3}}>{a.servicio[0]}</a></p>
           )}
           {a.redes && a.redes.length>0 && (
             <div style={{display:"flex",flexWrap:"wrap",gap:10,alignItems:"center",marginTop:"clamp(1.4rem,3vw,2rem)"}}>
@@ -1478,7 +1506,7 @@ function BlogContent(){
 }
 
 function Footer(){
-  const links=[["Nosotros","nosotros"],["Servicios","servicios"],["Proyectos","proyectos"],["Novedades","blog"],["Preguntas frecuentes","blog"],["Empleo","empleo"]];
+  const links=[["Nosotros","nosotros"],["Servicios","servicios"],["Proyectos","proyectos"],["Novedades","blog"],["Preguntas frecuentes","preguntas-frecuentes"],["Empleo","empleo"]];
   return (
     <footer style={{borderTop:"3px solid "+C.blue,background:"#131a26",padding:"clamp(2.5rem,4vw,3.5rem) clamp(1rem,4vw,2.8rem)"}}>
       <div style={{maxWidth:1280,margin:"0 auto"}}>
@@ -1617,11 +1645,11 @@ function Pilares(){
                 onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="none";e.currentTarget.style.borderColor=C.grayLight}}>
                 <img src={[IMG.instelec,IMG.telecom,IMG.renov,IMG.recarga][i]} alt={a.t} loading="lazy" style={{width:"100%",aspectRatio:"4 / 3",objectFit:"cover",display:"block",marginBottom:20}}/>
                 <h3 className="b" style={{fontSize:"1.05rem",fontWeight:700,color:C.grayDark,lineHeight:1.35,marginBottom:20,padding:"0 18px",flex:1,display:"flex",alignItems:"center"}}>{a.t}</h3>
-                <button onClick={()=>go(["servicio-electricas","servicio-telecom","servicio-renovables","servicio-recarga"][i])}
-                  style={{fontSize:12,fontWeight:700,letterSpacing:".04em",background:C.blue,color:C.white,
+                <a {...linkProps(["servicio-electricas","servicio-telecom","servicio-renovables","servicio-recarga"][i])}
+                  style={{display:"inline-block",fontSize:12,fontWeight:700,letterSpacing:".04em",background:C.blue,color:C.white,
                     padding:"8px 18px",borderRadius:3,border:"none",cursor:"pointer",fontFamily:"inherit",transition:"background .2s"}}
                   onMouseEnter={e=>e.currentTarget.style.background=C.blueDark}
-                  onMouseLeave={e=>e.currentTarget.style.background=C.blue}>+ info</button>
+                  onMouseLeave={e=>e.currentTarget.style.background=C.blue}>+ info</a>
               </div>
             </V>
           ))}
@@ -1702,16 +1730,80 @@ const SVC={
     ],
   },
   "servicio-recarga":{
-    nombre:"Puntos de recarga de vehículo eléctrico", img:IMG.recarga,
-    intro:"Instalación de puntos de recarga para vehículo eléctrico en viviendas, comunidades, empresas y aparcamientos, con sus protecciones, gestión de carga y legalización.",
-    puntos:[
-      {i:"home",t:"Vivienda y comunidad",d:"Puntos de recarga individuales y para comunidades de vecinos, con reparto de consumo."},
-      {i:"building",t:"Empresa y flotas",d:"Soluciones de recarga para aparcamientos de empresa y flotas de vehículos."},
-      {i:"gauge",t:"Gestión de carga",d:"Sistemas de balanceo y control de potencia para optimizar la instalación."},
-      {i:"doc",t:"Legalización",d:"Protecciones, puesta en marcha y legalización de la instalación."},
+    nombre:"Puntos de recarga para coche eléctrico en Navarra", img:IMG.recarga,
+    intro:"Instalamos puntos de recarga para coche eléctrico en garajes comunitarios, viviendas unifamiliares y empresas de Pamplona y toda Navarra. Nos encargamos de todo: estudio de la instalación, montaje, protecciones y legalización.",
+    secciones:[{titulo:"Qué hacemos",puntos:[
+      {i:"building",t:"Garajes comunitarios",d:"Punto de recarga en tu plaza desde tu contador, o instalación común para todo el garaje con contador por plaza."},
+      {i:"home",t:"Viviendas unifamiliares",d:"Cargador en el garaje o en el exterior, programado para cargar en las horas más baratas y preparado para placas solares."},
+      {i:"chart",t:"Empresas y flotas",d:"Puntos de recarga para empleados, clientes y vehículos de empresa, con reparto de potencia entre cargadores."},
+      {i:"gauge",t:"Gestión de carga",d:"Sistemas que reparten la potencia disponible para que no salte el general y no haya que ampliar el contrato más de lo necesario."},
+      {i:"doc",t:"Legalización",d:"Certificado de instalación (boletín) y registro en Industria. Si el garaje necesita algún trámite previo, te lo explicamos antes de empezar."},
+    ]}],
+    texto:[
+      {h:"Punto de recarga en un garaje comunitario"},
+      {p:"Es el caso más habitual y también el que más dudas genera. Si tu plaza es privativa, no necesitas el permiso de la junta: basta con comunicárselo a la comunidad antes de empezar. La instalación se puede hacer de dos formas:"},
+      {list:["Desde tu contador: se lleva una línea desde tu contador hasta tu plaza y el consumo va a tu factura.","Con una instalación común para el garaje: la comunidad prepara una línea general y cada vecino conecta su cargador cuando lo necesite, con su propio contador de consumo. Es la mejor opción cuando varios vecinos ya tienen o van a tener coche eléctrico, porque evita tirar muchas líneas por el garaje."]},
+      {p:"Antes de dar precio vemos el garaje: distancia hasta los contadores, por dónde pasará el cable, potencia disponible y si el garaje tiene ventilación forzada. Esto último es importante: en algunos garajes hay que comprobar o tramitar la documentación del garaje antes de poder legalizar el punto de recarga. Lo revisamos nosotros y te decimos qué hace falta."},
+      {p:"Si eres administrador de fincas o presidente de la comunidad, te preparamos una propuesta clara para presentar en junta."},
+      {h:"Punto de recarga en vivienda unifamiliar"},
+      {p:"En una casa la instalación suele ser más sencilla. Comprobamos la potencia contratada y el cuadro, instalamos el cargador en el garaje o en el exterior y lo dejamos programado para que cargue en las horas más baratas. Si tienes placas solares o piensas ponerlas, podemos dejar el cargador preparado para aprovechar tu producción."},
+      {h:"Puntos de recarga para empresas y flotas"},
+      {p:"Para empleados, clientes o vehículos de empresa. Estudiamos cuántos puntos necesitas, qué potencia tienes y cómo repartirla. Con un sistema de gestión de carga, varios cargadores comparten la potencia disponible sin que salte el general."},
+      {h:"Cómo trabajamos"},
+      {ol:["Visita y estudio: vemos la instalación y el recorrido del cable.","Presupuesto por escrito, con lo que incluye y lo que no.","Instalación: línea, protecciones, cargador y puesta en marcha.","Legalización: certificado de instalación (boletín) y registro en Industria.","Explicación de uso: te enseñamos a usar el cargador y su aplicación, si la tiene."]},
+      {h:"Legalización del punto de recarga"},
+      {p:"Todo punto de recarga tiene que cumplir la normativa eléctrica (ITC-BT-52) y quedar registrado. Nosotros hacemos la documentación técnica, el certificado de instalación y el registro en el Gobierno de Navarra. Si el garaje necesita algún trámite previo, te lo explicamos antes de empezar."},
+      {h:"Ayudas para puntos de recarga en Navarra"},
+      {p:"El Gobierno de Navarra ayuda a instalar puntos de recarga con el Plan Tximista Auto, y además hay deducciones fiscales por la instalación. Las condiciones cambian de una convocatoria a otra: cuando nos pidas presupuesto te decimos qué está abierto y qué papeles hacen falta. Para pedir la ayuda, la instalación tiene que estar legalizada, y de eso nos encargamos nosotros."},
+      {links:[["Punto de recarga en un garaje comunitario: lo que hay que saber","novedades/punto-recarga-garaje-comunitario"],["Ayudas en Navarra para coche eléctrico y punto de recarga","novedades/ayudas-navarra-coche-electrico-recarga"],["Placas solares y autoconsumo","servicio-renovables"]]},
     ],
+    faqs:[
+      {q:"¿Necesito permiso de la comunidad para instalar un cargador en mi plaza?",a:"Si la plaza es tuya, no necesitas autorización de la junta. Solo tienes que comunicarlo a la comunidad antes de empezar la obra. El coste de la instalación corre a tu cargo."},
+      {q:"¿Cómo se paga la electricidad que gasto en el garaje?",a:"Si la línea sale de tu contador, el consumo va directamente a tu factura. Si es una instalación común, cada punto lleva su propio contador para repartir el gasto."},
+      {q:"¿Tengo que subir la potencia contratada?",a:"Depende de la potencia que tengas y de cómo uses la casa. Muchas veces no hace falta si el cargador se programa para la noche o se instala un sistema que regula la carga. Lo vemos en la visita."},
+      {q:"¿Cuánto tarda la instalación?",a:"Depende sobre todo de la distancia hasta el contador y de los trámites del garaje. Te damos una fecha concreta cuando hayamos visto la instalación."},
+      {q:"¿Qué cargador me conviene?",a:"Para uso doméstico suele bastar un cargador de pared de 7,4 kW. Te recomendamos uno según tu coche, tu potencia y si quieres controlarlo desde el móvil."},
+    ],
+    asunto:"Recarga VE",
+    contactoTitulo:"¿Quieres un punto de recarga en tu garaje?",
+    contactoIntro:"Cuéntanos dónde está (garaje comunitario, casa o empresa), en qué localidad y a qué distancia aproximada están los contadores. Te llamamos para ver la instalación.",
     acred:[
       {n:"IBTE 0273",l:"Instalador eléctrico autorizado — legalización de la instalación"},
+    ],
+  },
+  "servicio-mantenimiento":{
+    nombre:"Mantenimiento y revisiones de instalaciones eléctricas y fotovoltaicas en Navarra", img:imgNovRevision,
+    intro:"Una instalación revisada falla menos, gasta menos y pasa las inspecciones sin sustos. Mantenemos instalaciones eléctricas y fotovoltaicas de comunidades de vecinos, empresas y viviendas en Pamplona y toda Navarra.",
+    secciones:[{titulo:"Qué hacemos",puntos:[
+      {i:"panel",t:"Instalaciones eléctricas",d:"Revisión de cuadros, protecciones, tomas de tierra y alumbrado de zonas comunes."},
+      {i:"shield",t:"Inspecciones periódicas",d:"Preparamos la instalación para la inspección del organismo de control y corregimos los defectos que se detecten."},
+      {i:"solar",t:"Placas solares",d:"Revisión anual de paneles, conexiones, inversor y protecciones, con informe después de cada visita."},
+      {i:"doc",t:"Boletines y memorias técnicas",d:"Certificados de instalación, memorias técnicas y legalizaciones de reformas y ampliaciones."},
+    ]}],
+    texto:[
+      {h:"Mantenimiento de instalaciones eléctricas"},
+      {p:"Revisamos cuadros, protecciones, tomas de tierra, alumbrado de zonas comunes y alumbrado de emergencia. Comprobamos que los diferenciales disparan cuando deben, que no hay conexiones calientes y que la instalación sigue siendo adecuada para lo que se le pide hoy: más consumo, puntos de recarga o ascensores nuevos."},
+      {h:"Inspecciones periódicas obligatorias"},
+      {p:"Algunas instalaciones tienen que pasar cada 5 años una inspección de un organismo de control (OCA): garajes de 25 plazas o más, locales de pública concurrencia, piscinas, industrias de más de 100 kW y puntos de recarga que necesitaron proyecto. Las zonas comunes de edificios de viviendas de más de 100 kW, cada 10 años."},
+      {p:"Antes de la inspección revisamos la instalación y, si la OCA encuentra defectos, los corregimos y te dejamos la documentación en regla."},
+      {h:"Alumbrado de emergencia y detección de incendios"},
+      {p:"Revisamos el alumbrado de emergencia de portales, escaleras y garajes, y cambiamos las luminarias que ya no aguantan la autonomía. También instalamos y adecuamos sistemas de detección y alarma de incendios como empresa instaladora habilitada (EIPCI-0167)."},
+      {h:"Mantenimiento de placas solares"},
+      {p:"Una instalación solar sucia, con una conexión floja o con el inversor dando avisos produce menos de lo que debería, y a veces nadie se da cuenta. En la revisión anual comprobamos paneles, conexiones, cajas de conexión, estructura y anclajes, toma de tierra, protecciones, inversor y equipo de medida. Después de cada visita entregamos un informe."},
+      {h:"Boletines, certificados y memorias técnicas"},
+      {p:"Si necesitas el certificado de instalación eléctrica (boletín) para dar de alta o aumentar potencia, legalizar una reforma o un punto de recarga, o una memoria técnica, lo tramitamos de principio a fin: revisión, adecuación si hace falta, documentación y registro en Industria."},
+      {h:"Cómo trabajamos"},
+      {ol:["Visitamos la instalación y vemos qué necesita.","Te proponemos un plan de revisiones con su periodicidad.","Hacemos las revisiones y te dejamos un informe claro, sin tecnicismos.","Si aparece una avería, la atendemos y te pasamos presupuesto antes de cambiar nada."]},
+      {h:"Para comunidades de vecinos y administradores de fincas"},
+      {p:"Un único interlocutor para la electricidad, el alumbrado de emergencia, la inspección periódica del garaje y los puntos de recarga. Informes que se pueden presentar en junta y avisos con tiempo antes de cada revisión."},
+      {links:[["Instalaciones eléctricas","servicio-electricas"],["Placas solares y autoconsumo","servicio-renovables"],["Puntos de recarga","servicio-recarga"],["Preguntas frecuentes","preguntas-frecuentes"]]},
+    ],
+    asunto:"Mantenimiento",
+    contactoTitulo:"¿Qué revisiones necesita tu instalación?",
+    contactoIntro:"Cuéntanos qué tienes (comunidad, empresa o vivienda) y te respondemos.",
+    acred:[
+      {n:"IBTE 0273",l:"Instalador autorizado de Baja Tensión"},
+      {n:"EIPCI-0167",l:"Empresa instaladora habilitada en Protección Contra Incendios"},
     ],
   },
 };
@@ -1781,6 +1873,32 @@ function ServiceDetailPage({d}){
           ))}
         </div>
       </section>
+      {d.texto && (
+        <section style={{background:C.offWhite,padding:"clamp(4rem,7vw,6.5rem) clamp(1rem,4vw,2.8rem)",borderTop:`1px solid ${C.grayLight}`}}>
+          <div style={{maxWidth:820,margin:"0 auto"}}>
+            {d.texto.map((b,i)=> b.h!==undefined
+              ? <h2 key={i} className="b" style={{fontSize:"clamp(1.3rem,2.3vw,1.8rem)",fontWeight:800,color:C.ink,letterSpacing:"-.01em",margin:(i?"clamp(2rem,4vw,2.8rem)":"0")+" 0 14px"}}>{b.h}</h2>
+              : b.list ? <ul key={i} style={{margin:"0 0 18px",paddingLeft:22}}>{b.list.map((t,k)=><li key={k} style={{fontSize:16,color:C.grayDark,lineHeight:1.8,marginBottom:8}}>{t}</li>)}</ul>
+              : b.ol ? <ol key={i} style={{margin:"0 0 18px",paddingLeft:22}}>{b.ol.map((t,k)=><li key={k} style={{fontSize:16,color:C.grayDark,lineHeight:1.8,marginBottom:8}}>{t}</li>)}</ol>
+              : b.links ? <div key={i} style={{marginTop:"clamp(2rem,4vw,2.8rem)",paddingTop:20,borderTop:`1px solid ${C.grayLight}`}}><div style={{fontSize:12,fontWeight:700,letterSpacing:".1em",textTransform:"uppercase",color:C.grayText,marginBottom:10}}>Te puede interesar</div><ul style={{margin:0,paddingLeft:20}}>{b.links.map(([t,pg],k)=><li key={k} style={{marginBottom:6}}><a {...linkProps(pg)} style={{color:C.blue,fontWeight:600,fontSize:15.5,textDecoration:"underline",textUnderlineOffset:3}}>{t}</a></li>)}</ul></div>
+              : <p key={i} style={{fontSize:16,color:C.grayDark,lineHeight:1.9,marginBottom:16}}>{b.p}</p>
+            )}
+          </div>
+        </section>
+      )}
+      {d.faqs && (
+        <section style={{background:C.white,padding:"clamp(4rem,7vw,6.5rem) clamp(1rem,4vw,2.8rem)",borderTop:`1px solid ${C.grayLight}`}}>
+          <div style={{maxWidth:820,margin:"0 auto"}}>
+            <h2 className="b" style={{fontSize:"clamp(1.4rem,2.5vw,2rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",marginBottom:"clamp(1.4rem,3vw,2rem)"}}>Preguntas frecuentes sobre {d.faqsSobre||"puntos de recarga"}</h2>
+            {d.faqs.map((f,i)=>(
+              <div key={i} style={{borderTop:`1px solid ${C.grayLight}`,padding:"20px 0"}}>
+                <h3 className="b" style={{fontSize:"clamp(1rem,1.5vw,1.12rem)",fontWeight:700,color:C.ink,lineHeight:1.4,marginBottom:8}}>{f.q}</h3>
+                <p style={{fontSize:15.5,color:C.grayText,lineHeight:1.85}}>{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
       <ProyectosRelacionados labels={SVC_PROYECTOS[key]}/>
       {d.acred && d.acred.length>0 && (
         <section style={{background:C.offWhite,padding:"clamp(4.5rem,7vw,7rem) clamp(1rem,4vw,2.8rem)",borderTop:`1px solid ${C.grayLight}`}}>
@@ -1799,16 +1917,17 @@ function ServiceDetailPage({d}){
           </div>
         </section>
       )}
+      {d.asunto && <div style={{borderTop:`1px solid ${C.grayLight}`}}><Contact asunto={d.asunto} titulo={d.contactoTitulo} intro={d.contactoIntro}/></div>}
       <section style={{background:C.ink,padding:"clamp(3.5rem,6vw,5.5rem) clamp(1rem,4vw,2.8rem)"}}>
         <div style={{maxWidth:1100,margin:"0 auto",display:"flex",alignItems:"center",justifyContent:"space-between",gap:"clamp(1.5rem,4vw,3rem)",flexWrap:"wrap"}}>
           <div>
             <h2 className="b" style={{fontSize:"clamp(1.3rem,2.4vw,1.9rem)",fontWeight:800,color:C.white,marginBottom:8,letterSpacing:"-.01em"}}>¿Quiere ver ejemplos reales?</h2>
             <p style={{fontSize:15,color:"rgba(255,255,255,.6)",lineHeight:1.7,maxWidth:460}}>Consulte algunas de las instalaciones que hemos ejecutado.</p>
           </div>
-          <button onClick={()=>go("proyectos")}
-            style={{background:C.accent,color:C.white,fontWeight:700,fontSize:14,letterSpacing:".05em",textTransform:"uppercase",padding:"14px 30px",borderRadius:3,border:"none",cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap",transition:"background .2s"}}
+          <a {...linkProps("proyectos")}
+            style={{display:"inline-block",background:C.accent,color:C.white,fontWeight:700,fontSize:14,letterSpacing:".05em",textTransform:"uppercase",padding:"14px 30px",borderRadius:3,border:"none",cursor:"pointer",fontFamily:"inherit",whiteSpace:"nowrap",transition:"background .2s"}}
             onMouseEnter={e=>e.currentTarget.style.background="#2E7FD1"}
-            onMouseLeave={e=>e.currentTarget.style.background=C.accent}>Ver nuestros proyectos</button>
+            onMouseLeave={e=>e.currentTarget.style.background=C.accent}>Ver nuestros proyectos</a>
         </div>
       </section>
     </>
@@ -1819,6 +1938,7 @@ function ElectricasPage(){ return <ServiceDetailPage d={SVC["servicio-electricas
 function TelecomPage(){ return <ServiceDetailPage d={SVC["servicio-telecom"]}/>; }
 function RenovablesPage(){ return <ServiceDetailPage d={SVC["servicio-renovables"]}/>; }
 function RecargaPage(){ return <ServiceDetailPage d={SVC["servicio-recarga"]}/>; }
+function MantenimientoPage(){ return <ServiceDetailPage d={SVC["servicio-mantenimiento"]}/>; }
 
 // Vídeo de la nave (generado con Kling a partir de la foto): se abre la persiana y sale la furgoneta.
 // Kling recortó la foto (arriba y a la izquierda), así que el vídeo se coloca encima de la foto completa,
@@ -1868,11 +1988,11 @@ function Intro(){
           <p style={{fontSize:"clamp(.98rem,1.4vw,1.12rem)",color:C.grayText,lineHeight:1.85,maxWidth:480}}>
             Desarrollamos soluciones completas para todo tipo de instalaciones relacionadas con la electricidad, desde el diseño y la ejecución hasta la puesta en marcha.
           </p>
-          <button onClick={()=>go("nosotros")} style={{marginTop:26,display:"inline-flex",alignItems:"center",gap:9,background:C.blue,color:C.white,fontWeight:700,fontSize:14,letterSpacing:".05em",textTransform:"uppercase",padding:"13px 28px",borderRadius:3,border:"none",cursor:"pointer",fontFamily:"inherit",transition:"background .2s"}}
+          <a {...linkProps("nosotros")} style={{marginTop:26,display:"inline-flex",alignItems:"center",gap:9,background:C.blue,color:C.white,fontWeight:700,fontSize:14,letterSpacing:".05em",textTransform:"uppercase",padding:"13px 28px",borderRadius:3,border:"none",cursor:"pointer",fontFamily:"inherit",transition:"background .2s"}}
             onMouseEnter={e=>e.currentTarget.style.background=C.blueDark}
             onMouseLeave={e=>e.currentTarget.style.background=C.blue}>Conócenos
             <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 6.5h10M6.5 1.5l5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
-          </button>
+          </a>
         </V>
         <V c="revR">
           <NaveAnimada/>
@@ -2365,12 +2485,13 @@ const META_DEF={
   proyectos:["Proyectos | Montajes Eléctricos Nebego","Obras de instalación eléctrica realizadas por Nebego en Navarra: edificios, reformas, naves, oficinas y equipamientos."],
   empleo:["Trabaja con nosotros | Montajes Eléctricos Nebego","¿Eres electricista? Envíanos tu currículum y forma parte del equipo de Nebego en Navarra."],
   blog:["Blog y preguntas frecuentes | Montajes Eléctricos Nebego","Novedades de Nebego en redes y respuestas a las dudas más habituales sobre instalaciones eléctricas, recarga de vehículo eléctrico, presupuestos y legalizaciones en Navarra."],
-  faqs:["Preguntas frecuentes | Montajes Eléctricos Nebego","Respuestas a las dudas más habituales sobre presupuestos, plazos, legalizaciones y mantenimiento de instalaciones eléctricas."],
+  "preguntas-frecuentes":["Preguntas frecuentes sobre instalaciones eléctricas | Nebego","Dudas habituales sobre boletines, revisiones, mantenimiento, puntos de recarga en garajes y placas solares en Navarra, respondidas por Nebego."],
   legal:["Aviso legal, privacidad y cookies | Montajes Eléctricos Nebego","Aviso legal, política de privacidad y política de cookies de Montajes Eléctricos Nebego, S.L."],
   "servicio-electricas":["Instalaciones eléctricas en Navarra | Nebego","Instalaciones eléctricas de baja, media y alta tensión para obra nueva, reforma e industria en Pamplona y Navarra, con su legalización."],
   "servicio-telecom":["Telecomunicaciones e infraestructuras | Nebego","Instalaciones de telecomunicaciones, redes de datos y antenas para edificios, empresas y comunidades en Navarra."],
   "servicio-renovables":["Energía solar fotovoltaica y autoconsumo | Nebego","Instalaciones de placas solares y autoconsumo para viviendas, comunidades y empresas en Navarra, con su legalización y mantenimiento."],
-  "servicio-recarga":["Puntos de recarga de vehículo eléctrico | Nebego","Instalación y legalización de puntos de recarga de coche eléctrico en garajes comunitarios, viviendas y empresas en Pamplona y Navarra."],
+  "servicio-recarga":["Puntos de recarga en garajes comunitarios, Navarra | Nebego","Instalamos y legalizamos puntos de recarga de coche eléctrico en garajes comunitarios, viviendas y empresas de Pamplona y Navarra. Pide presupuesto."],
+  "servicio-mantenimiento":["Mantenimiento eléctrico y fotovoltaico en Navarra | Nebego","Mantenimiento y revisiones de instalaciones eléctricas y placas solares en Pamplona y Navarra. Preparamos la inspección periódica de garajes y comunidades."],
 };
 function routeMeta(r){
   if(r.indexOf("novedades/")===0){
@@ -2456,14 +2577,14 @@ function ContactModal(){
 
 function NebegoWeb(){
   const route=useRoute();
-  const pages={inicio:HomePage,nosotros:NosotrosPage,servicios:ServiciosPage,proyectos:ProyectosPage,empleo:EmpleoPage,blog:BlogPage,legal:LegalPage,"servicio-electricas":ElectricasPage,"servicio-telecom":TelecomPage,"servicio-renovables":RenovablesPage,"servicio-recarga":RecargaPage};
+  const pages={inicio:HomePage,nosotros:NosotrosPage,servicios:ServiciosPage,proyectos:ProyectosPage,empleo:EmpleoPage,blog:BlogPage,legal:LegalPage,"servicio-electricas":ElectricasPage,"servicio-telecom":TelecomPage,"servicio-renovables":RenovablesPage,"servicio-recarga":RecargaPage,"servicio-mantenimiento":MantenimientoPage,"preguntas-frecuentes":FAQsPage};
   const isArt=route.indexOf("novedades/")===0;
   const Page=pages[route]||HomePage;
   return (
     <>
       <style>{FONTS}</style>
       <style>{GLOBAL}</style>
-      <Nav route={isArt?"blog":route} light={route==="blog"||route==="servicios"||route==="proyectos"||route==="nosotros"}/>
+      <Nav route={isArt?"blog":route} light={route==="blog"||route==="servicios"||route==="proyectos"||route==="nosotros"||route==="preguntas-frecuentes"}/>
       {isArt ? <ArticlePage slug={route.slice(10)}/> : <Page/>}
       <Footer/>
       <ContactModal/>
