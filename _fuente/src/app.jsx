@@ -146,21 +146,21 @@ const IMG = {
   cabecera:   imgNave,
 };
 
-const FONTS = `@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');`;
+const FONTS = `@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');`;
 
 const GLOBAL = `
 *{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
-body{background:#FFFFFF;color:#1A2332;font-family:'Poppins',sans-serif;}
-.b{font-family:'Poppins',sans-serif;}
-.bc{font-family:'Poppins',sans-serif;}
+body{background:#FFFFFF;color:#1A2332;font-family:'Inter',sans-serif;}
+.b{font-family:'Barlow Condensed',sans-serif;}.b,.bc{letter-spacing:0!important}
+.bc{font-family:'Barlow Condensed',sans-serif;}
 .rev{opacity:0;transform:translateY(30px);transition:opacity .65s ease,transform .65s ease;}
 .revL{opacity:0;transform:translateX(-36px);transition:opacity .7s ease,transform .7s ease;}
 .revR{opacity:0;transform:translateX(36px);transition:opacity .7s ease,transform .7s ease;}
 .rev.on,.revL.on,.revR.on{opacity:1;transform:none;}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
 a{text-decoration:none;color:inherit;}
-input,textarea{font-family:'Poppins',sans-serif;outline:none;border:none;background:transparent;}
+input,textarea{font-family:'Inter',sans-serif;outline:none;border:none;background:transparent;}
 @keyframes fup{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @media(min-width:821px) and (max-width:1100px){.dcol3{grid-template-columns:repeat(2,1fr)!important}}
 @media(max-width:820px){.dcol{grid-template-columns:1fr!important}.flip{direction:ltr!important}}
@@ -176,13 +176,15 @@ input,textarea{font-family:'Poppins',sans-serif;outline:none;border:none;backgro
 .nbmap .leaflet-control-attribution{background:rgba(20,30,50,.75);color:#cdd6e6;font-size:10px}
 .nbmap .leaflet-control-attribution a{color:#fff}
 .nbmap path.leaflet-interactive{cursor:pointer}
+.nbmap path.nbotro{cursor:default}
+.nbmap{position:relative;z-index:0;isolation:isolate}
 @media(min-width:901px){.blogfaq{position:sticky;top:110px;max-height:calc(100vh - 130px);overflow-y:auto;padding-right:6px}}@media(max-width:900px){.blog2col{grid-template-columns:1fr!important}}
 @media(max-width:900px){.eqgrid{grid-template-columns:1fr 1fr!important}}@media(max-width:600px){.eqgrid{grid-template-columns:1fr!important}}
 .nbtip small{display:block;font-size:11px;color:#5b6575;font-weight:600}.nbtip b{display:block;font-size:13px;color:#1A2332;max-width:240px;white-space:normal}.nbtip em{display:block;font-style:normal;font-size:11.5px;color:#1B6FBF;font-weight:700;margin-top:2px}
 .nbviews{display:flex;background:rgba(20,30,50,.85);border-radius:6px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-.nbviews button{background:none;border:none;color:#cdd6e6;font:600 12px Poppins,sans-serif;padding:8px 11px;cursor:pointer}
+.nbviews button{background:none;border:none;color:#cdd6e6;font:600 12px 'Inter',sans-serif;padding:8px 11px;cursor:pointer}
 .nbviews button.on{background:#1B6FBF;color:#fff}
-.nbpin{position:absolute;transform:translate(-14px,-50%);display:flex;align-items:center;gap:6px;background:#1FA855;color:#fff;font:700 12px Poppins,sans-serif;padding:5px 11px 5px 6px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.nbpin{position:absolute;transform:translate(-14px,-50%);display:flex;align-items:center;gap:6px;background:#1FA855;color:#fff;font:700 12px 'Inter',sans-serif;padding:5px 11px 5px 6px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .nbpin span{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid #0d6b36;display:block}
 @media(max-width:640px){.bcbar{top:auto;bottom:0;left:0;right:0;transform:none;flex-direction:row;border-radius:0;box-shadow:0 -4px 16px rgba(0,0,0,.18)}
 .bcitem{flex:1;width:auto;height:58px;border-top:none;border-left:1px solid rgba(255,255,255,.12)}.bcitem:first-child{border-left:none}
@@ -283,12 +285,12 @@ function AvisosNovedades(){
               <div style={{width:34,height:3,background:C.blue,borderRadius:2}}/>
               <span style={{fontSize:11,fontWeight:700,letterSpacing:".14em",color:C.blue,textTransform:"uppercase"}}>Avisos de ayudas</span>
             </div>
-            <h2 className="b" style={{fontSize:"clamp(1.4rem,2.6vw,2rem)",fontWeight:800,color:C.ink,lineHeight:1.2,letterSpacing:"-.02em",marginBottom:12}}>¿Te avisamos cuando salgan ayudas?</h2>
+            <h2 className="b" style={{fontSize:"clamp(1.61rem,2.99vw,2.3rem)",fontWeight:800,color:C.ink,lineHeight:1.2,letterSpacing:"-.02em",marginBottom:12}}>¿Te avisamos cuando salgan ayudas?</h2>
             <p style={{fontSize:14.5,color:C.grayText,lineHeight:1.8}}>Te escribimos cuando se abran ayudas para placas solares, puntos de recarga o mejoras de la instalación eléctrica en Navarra, y con alguna novedad útil. Pocos correos y puedes darte de baja cuando quieras.</p>
           </div>
           {estado==="ok" ? (
             <div style={{background:C.white,borderRadius:4,padding:"2rem",textAlign:"center"}}>
-              <h3 className="b" style={{fontSize:18,fontWeight:800,color:C.ink,marginBottom:8}}>¡Apuntado!</h3>
+              <h3 className="b" style={{fontSize:20.7,fontWeight:800,color:C.ink,marginBottom:8}}>¡Apuntado!</h3>
               <p style={{fontSize:14,color:C.grayText,lineHeight:1.7}}>Te avisaremos cuando haya novedades. Para darte de baja, basta con escribir a contacto@nebego.com.</p>
             </div>
           ) : (
@@ -324,7 +326,7 @@ function Hero(){
         <img src={imgNebego} alt="NEBEGO"
           style={{height:"clamp(42px,9vw,135px)",width:"auto",display:"block",
             filter:"drop-shadow(0 4px 24px rgba(0,0,0,.4))"}}/>
-        <h1 className="b" style={{flexBasis:"100%",textAlign:"center",margin:"clamp(8px,2vh,20px) 0 0",fontSize:"clamp(1.15rem,2.2vw,1.75rem)",fontWeight:600,color:C.white,letterSpacing:".01em",textShadow:"0 2px 14px rgba(0,0,0,.55)"}}>Instaladora eléctrica en Navarra desde 2000</h1>
+        <h1 className="b" style={{flexBasis:"100%",textAlign:"center",margin:"clamp(8px,2vh,20px) 0 0",fontSize:"clamp(1.32rem,2.53vw,2.01rem)",fontWeight:600,color:C.white,letterSpacing:".01em",textShadow:"0 2px 14px rgba(0,0,0,.55)"}}>Instaladora eléctrica en Navarra desde 2000</h1>
       </div>
     </section>
   );
@@ -353,7 +355,7 @@ function About() {
       <div style={{maxWidth:1280,margin:"0 auto"}}>
         <V>
           <div style={{textAlign:"center",marginBottom:"clamp(2.8rem,5vw,4.5rem)"}}>
-            <h2 className="b" style={{fontSize:"clamp(1.9rem,3.6vw,3rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",lineHeight:1.1,marginBottom:18}}>El equipo detrás de cada proyecto</h2>
+            <h2 className="b" style={{fontSize:"clamp(2.18rem,4.14vw,3.45rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",lineHeight:1.1,marginBottom:18}}>El equipo detrás de cada proyecto</h2>
             <p style={{fontSize:"clamp(1rem,1.5vw,1.18rem)",color:C.grayText,lineHeight:1.7,maxWidth:700,margin:"0 auto"}}>Profesionales comprometidos con la excelencia y tu satisfacción.</p>
           </div>
         </V>
@@ -365,7 +367,7 @@ function About() {
             <div style={{position:"relative"}}>
               <img src={imgHombre} alt="Electricista de Montajes Eléctricos Nebego trabajando en un cuadro" style={{width:"100%",height:440,objectFit:"cover",borderRadius:4,display:"block"}}/>
               <div style={{position:"absolute",bottom:-20,left:-20,background:C.blue,color:C.white,padding:"18px 24px",borderRadius:3,boxShadow:"0 8px 28px rgba(27,111,191,.28)"}}>
-                <div className="bc" style={{fontSize:"1.9rem",fontWeight:800,lineHeight:1}}>2000</div>
+                <div className="bc" style={{fontSize:"2.18rem",fontWeight:800,lineHeight:1}}>2000</div>
                 <div style={{fontSize:11,fontWeight:600,letterSpacing:".08em",textTransform:"uppercase",marginTop:4,opacity:.8}}>Fundada en</div>
               </div>
               <div style={{position:"absolute",top:-14,right:-14,background:C.accent,width:58,height:58,borderRadius:"50%",display:"flex",alignItems:"center",justifyContent:"center"}}>
@@ -412,7 +414,7 @@ function Services(){
                     onMouseLeave={e=>e.currentTarget.style.transform="scale(1)"}/>
                 </div>
                 <div style={{marginBottom:11}}>{a.icon}</div>
-                <h3 className="b" style={{fontSize:"1.2rem",fontWeight:700,color:C.blue,lineHeight:1.25,marginBottom:12,letterSpacing:"-.01em"}}>{a.t}</h3>
+                <h3 className="b" style={{fontSize:"1.38rem",fontWeight:700,color:C.blue,lineHeight:1.25,marginBottom:12,letterSpacing:"-.01em"}}>{a.t}</h3>
                 <p style={{fontSize:13.5,color:C.grayText,lineHeight:1.8,marginBottom:20,flex:1}}>{a.d}</p>
                 <a {...linkProps(["servicio-electricas","servicio-telecom","servicio-renovables","servicio-recarga","servicio-mantenimiento"][i])}
                   style={{display:"inline-block",alignSelf:"flex-start",fontSize:12,fontWeight:700,letterSpacing:".04em",background:C.blue,color:C.white,
@@ -452,7 +454,7 @@ function AltBlock({img,alt,subtitle,title,text,bullets,rev}) {
         <V c={rev?"revR":"revL"}>
           <div style={{width:34,height:3,background:C.blue,borderRadius:2,marginBottom:14}}/>
           <div style={{fontSize:11,fontWeight:700,letterSpacing:".14em",color:C.blue,textTransform:"uppercase",marginBottom:10}}>{subtitle}</div>
-          <h2 className="b" style={{fontSize:"clamp(1.4rem,2.4vw,2.1rem)",fontWeight:800,color:C.ink,
+          <h2 className="b" style={{fontSize:"clamp(1.61rem,2.76vw,2.42rem)",fontWeight:800,color:C.ink,
             lineHeight:1.18,marginBottom:18,letterSpacing:"-.02em"}}>{title}</h2>
           <p style={{fontSize:15,color:C.grayText,lineHeight:1.85,marginBottom:bullets?22:0}}>{text}</p>
           {bullets&&(
@@ -516,7 +518,7 @@ function Sectors() {
                 <div style={{width:34,height:3,background:C.blue,borderRadius:2}}/>
                 <span style={{fontSize:11,fontWeight:700,letterSpacing:".14em",color:C.blue,textTransform:"uppercase"}}>Sectores</span>
               </div>
-              <h2 className="b" style={{fontSize:"clamp(1.6rem,2.8vw,2.5rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em"}}>
+              <h2 className="b" style={{fontSize:"clamp(1.84rem,3.22vw,2.88rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em"}}>
                 Ámbitos en los que trabajamos.
               </h2>
             </div>
@@ -566,7 +568,7 @@ function Why() {
                 <div style={{width:34,height:3,background:C.accent,borderRadius:2}}/>
                 <span style={{fontSize:11,fontWeight:700,letterSpacing:".14em",color:C.accent,textTransform:"uppercase"}}>Por qué Nebego</span>
               </div>
-              <h2 className="b" style={{fontSize:"clamp(1.6rem,2.8vw,2.5rem)",fontWeight:800,color:C.white,letterSpacing:"-.02em"}}>
+              <h2 className="b" style={{fontSize:"clamp(1.84rem,3.22vw,2.88rem)",fontWeight:800,color:C.white,letterSpacing:"-.02em"}}>
                 Lo que diferencia nuestro trabajo.
               </h2>
             </div>
@@ -580,7 +582,7 @@ function Why() {
                 onMouseEnter={e=>e.currentTarget.style.background="rgba(27,111,191,.14)"}
                 onMouseLeave={e=>e.currentTarget.style.background=i%2===0?"rgba(255,255,255,.04)":"rgba(255,255,255,.025)"}>
                 <div style={{fontSize:22,marginBottom:16}}>{it.icon}</div>
-                <h3 className="b" style={{fontSize:15,fontWeight:800,color:C.white,marginBottom:11}}>{it.t}</h3>
+                <h3 className="b" style={{fontSize:17.2,fontWeight:800,color:C.white,marginBottom:11}}>{it.t}</h3>
                 <p style={{fontSize:13.5,color:"rgba(255,255,255,.52)",lineHeight:1.82}}>{it.d}</p>
               </div>
             </V>
@@ -641,7 +643,7 @@ function ProjectModal({project, onClose}) {
           </button>
           {/* Title overlay */}
           <div style={{position:"absolute",bottom:20,left:24,right:24}}>
-            <h3 className="b" style={{fontSize:"clamp(1.2rem,2.5vw,1.6rem)",fontWeight:800,
+            <h3 className="b" style={{fontSize:"clamp(1.38rem,2.88vw,1.84rem)",fontWeight:800,
               color:C.white,lineHeight:1.2,letterSpacing:"-.01em"}}>{project.label}</h3>
           </div>
         </div>
@@ -886,7 +888,7 @@ function Projects({limit,map}={}) {
                 <div onClick={()=>go("proyectos")} style={{background:C.blue,borderRadius:4,overflow:"hidden",cursor:"pointer",height:"100%",minHeight:255,display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",textAlign:"center",padding:"30px",transition:"background .2s"}}
                   onMouseEnter={e=>e.currentTarget.style.background=C.blueDark}
                   onMouseLeave={e=>e.currentTarget.style.background=C.blue}>
-                  <div className="b" style={{color:C.white,fontSize:"clamp(1.15rem,1.8vw,1.45rem)",fontWeight:800,marginBottom:16,lineHeight:1.2}}>Ver más proyectos</div>
+                  <div className="b" style={{color:C.white,fontSize:"clamp(1.32rem,2.07vw,1.67rem)",fontWeight:800,marginBottom:16,lineHeight:1.2}}>Ver más proyectos</div>
                   <div style={{width:52,height:52,borderRadius:"50%",border:"2px solid rgba(255,255,255,.6)",display:"flex",alignItems:"center",justifyContent:"center"}}>
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h11M10 4l6 6-6 6" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
                   </div>
@@ -911,7 +913,7 @@ function CtaBanner() {
         <div style={{maxWidth:1280,margin:"0 auto",display:"flex",alignItems:"center",
           justifyContent:"space-between",gap:"clamp(2rem,5vw,4rem)",flexWrap:"wrap"}}>
           <V c="revL">
-            <h2 className="b" style={{fontSize:"clamp(1.4rem,2.8vw,2.3rem)",fontWeight:800,color:C.white,lineHeight:1.22,marginBottom:12,letterSpacing:"-.02em"}}>
+            <h2 className="b" style={{fontSize:"clamp(1.61rem,3.22vw,2.64rem)",fontWeight:800,color:C.white,lineHeight:1.22,marginBottom:12,letterSpacing:"-.02em"}}>
               ¿Tiene un proyecto en marcha?
             </h2>
             <p style={{fontSize:15,color:"rgba(255,255,255,.78)",lineHeight:1.75,maxWidth:480}}>
@@ -976,7 +978,7 @@ function Contact({asunto,titulo,intro}={}) {
               <span style={{fontSize:11,fontWeight:700,letterSpacing:".14em",color:C.blue,textTransform:"uppercase"}}>Contacto</span>
               <div style={{width:34,height:3,background:C.blue,borderRadius:2}}/>
             </div>
-            <h2 className="b" style={{fontSize:"clamp(1.6rem,2.8vw,2.5rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em"}}>
+            <h2 className="b" style={{fontSize:"clamp(1.84rem,3.22vw,2.88rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em"}}>
               {titulo||"Hablemos de su proyecto."}
             </h2>
           </div>
@@ -1016,12 +1018,12 @@ function Contact({asunto,titulo,intro}={}) {
                     <path d="M4 12l5 5 11-11" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                 </div>
-                <h3 className="b" style={{fontSize:20,fontWeight:800,color:C.ink,marginBottom:9}}>Mensaje recibido</h3>
+                <h3 className="b" style={{fontSize:23,fontWeight:800,color:C.ink,marginBottom:9}}>Mensaje recibido</h3>
                 <p style={{fontSize:14,color:C.grayText,lineHeight:1.75}}>Hemos recibido su consulta. Nos pondremos en contacto en un plazo de 24–48 horas hábiles.</p>
               </div>
             ) : (
               <div style={{background:C.white,borderRadius:4,padding:"clamp(1.6rem,3vw,2.5rem)",boxShadow:"0 4px 22px rgba(0,0,0,.08)"}}>
-                <div className="b" style={{fontSize:16,fontWeight:800,color:C.ink,marginBottom:24}}>Háblanos de tu proyecto</div>
+                <div className="b" style={{fontSize:18.4,fontWeight:800,color:C.ink,marginBottom:24}}>Háblanos de tu proyecto</div>
                 {[{n:"nombre",p:"Nombre y apellidos",t:"text"},{n:"empresa",p:"Empresa",t:"text"},{n:"email",p:"Correo electrónico",t:"email"},{n:"telefono",p:"Teléfono",t:"tel"}].map(f=>(
                   <div key={f.n} style={{marginBottom:18}}>
                     <input name={f.n} type={f.t} placeholder={f.p} value={form[f.n]} onChange={h}
@@ -1142,7 +1144,7 @@ function PageHero({tag,title,subtitle,img}){
           <div style={{width:34,height:2,background:C.accent}}/>
           <span style={{fontSize:12,fontWeight:700,letterSpacing:".15em",color:C.accent,textTransform:"uppercase"}}>{tag}</span>
         </div>)}
-        <h1 className="bc" style={{fontSize:"clamp(2.1rem,5vw,3.6rem)",fontWeight:800,lineHeight:1.06,color:C.white,marginBottom:subtitle?16:0,letterSpacing:"-.01em"}}>{title}</h1>
+        <h1 className="bc" style={{fontSize:"clamp(2.42rem,5.75vw,4.14rem)",fontWeight:800,lineHeight:1.06,color:C.white,marginBottom:subtitle?16:0,letterSpacing:"-.01em"}}>{title}</h1>
         {subtitle&&<p style={{fontSize:"clamp(.95rem,1.5vw,1.1rem)",color:"rgba(255,255,255,.85)",lineHeight:1.7,maxWidth:580,fontWeight:300}}>{subtitle}</p>}
       </div>
     </section>
@@ -1163,7 +1165,7 @@ function Acreditaciones(){
       <div style={{maxWidth:1280,margin:"0 auto"}}>
         <V>
           <div style={{textAlign:"center",marginBottom:"clamp(1.8rem,4vw,3rem)"}}>
-            <h2 className="b" style={{fontSize:"clamp(1.5rem,2.8vw,2.4rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em"}}>Empresa instaladora autorizada</h2>
+            <h2 className="b" style={{fontSize:"clamp(1.72rem,3.22vw,2.76rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em"}}>Empresa instaladora autorizada</h2>
             <p style={{fontSize:15,color:C.grayText,maxWidth:560,margin:"12px auto 0",lineHeight:1.7}}>Registros oficiales y certificaciones que respaldan cada una de nuestras instalaciones.</p>
           </div>
         </V>
@@ -1171,7 +1173,7 @@ function Acreditaciones(){
           {items.map((it,i)=>(
             <V key={i} d={`d${(i%3)+1}`}>
               <div style={{background:C.offWhite,border:`1px solid ${C.grayLight}`,borderTop:`3px solid ${C.blue}`,borderRadius:4,padding:"22px 20px",height:"100%"}}>
-                <div className="bc" style={{fontSize:"1.5rem",fontWeight:800,color:C.blue,letterSpacing:".01em"}}>{it.n}</div>
+                <div className="bc" style={{fontSize:"1.72rem",fontWeight:800,color:C.blue,letterSpacing:".01em"}}>{it.n}</div>
                 <div style={{fontSize:12.5,color:C.grayDark,marginTop:7,lineHeight:1.55,fontWeight:500}}>{it.l}</div>
               </div>
             </V>
@@ -1216,7 +1218,7 @@ function EmpleoForm(){
           <input type="hidden" name="_template" value="table"/>
           <input type="hidden" name="_captcha" value="false"/>
           <input type="text" name="_honey" tabIndex={-1} autoComplete="off" style={{display:"none"}}/>
-          <h2 className="b" style={{fontSize:"1.5rem",fontWeight:800,color:C.blue,marginBottom:14,letterSpacing:"-.01em"}}>Datos personales</h2>
+          <h2 className="b" style={{fontSize:"1.72rem",fontWeight:800,color:C.blue,marginBottom:14,letterSpacing:"-.01em"}}>Datos personales</h2>
           <div style={{height:1,background:C.grayMid,marginBottom:28}}/>
           <div style={{marginBottom:20}}>
             <label style={lbl}>Nombre y apellidos{star()}</label>
@@ -1379,7 +1381,7 @@ function ArticlePage({slug}){
   const a=ARTICULOS.find(x=>x.slug===slug);
   if(!a) return (
     <section style={{background:C.white,padding:"clamp(7rem,14vh,11rem) clamp(1rem,4vw,2.8rem)",textAlign:"center"}}>
-      <h1 className="b" style={{fontSize:"1.8rem",fontWeight:800,color:C.ink,marginBottom:18}}>Artículo no encontrado</h1>
+      <h1 className="b" style={{fontSize:"2.07rem",fontWeight:800,color:C.ink,marginBottom:18}}>Artículo no encontrado</h1>
       <button onClick={()=>go("blog")} style={{background:C.blue,color:C.white,fontWeight:700,fontSize:14,padding:"12px 26px",borderRadius:3,border:"none",cursor:"pointer",fontFamily:"inherit"}}>Volver a Novedades</button>
     </section>
   );
@@ -1393,7 +1395,7 @@ function ArticlePage({slug}){
             <span style={{fontSize:11,fontWeight:700,letterSpacing:".07em",color:C.white,background:C.accent,padding:"4px 11px",borderRadius:3,textTransform:"uppercase"}}>{a.category}</span>
             <span style={{fontSize:13,color:"rgba(255,255,255,.8)"}}>{a.date}{a.autor?" · "+a.autor:""}</span>
           </div>
-          <h1 className="b" style={{fontSize:"clamp(1.8rem,4vw,3rem)",fontWeight:800,color:C.white,lineHeight:1.15,letterSpacing:"-.02em",maxWidth:820}}>{a.title}</h1>
+          <h1 className="b" style={{fontSize:"clamp(2.07rem,4.6vw,3.45rem)",fontWeight:800,color:C.white,lineHeight:1.15,letterSpacing:"-.02em",maxWidth:820}}>{a.title}</h1>
         </div>
       </section>
       <article style={{background:C.white}}>
@@ -1404,7 +1406,7 @@ function ArticlePage({slug}){
           </button>
           {a.fit && <img src={a.image} alt={a.title} style={{width:"100%",height:"auto",display:"block",borderRadius:6,margin:"0 0 clamp(1.5rem,3vw,2.2rem)",background:"#0E1E3A"}}/>}
           {a.content.map((b,i)=> b.h!==undefined
-            ? <h2 key={i} className="b" style={{fontSize:"clamp(1.25rem,2.2vw,1.65rem)",fontWeight:800,color:C.ink,letterSpacing:"-.01em",margin:"clamp(1.8rem,3.5vw,2.6rem) 0 12px"}}>{b.h}</h2>
+            ? <h2 key={i} className="b" style={{fontSize:"clamp(1.44rem,2.53vw,1.9rem)",fontWeight:800,color:C.ink,letterSpacing:"-.01em",margin:"clamp(1.8rem,3.5vw,2.6rem) 0 12px"}}>{b.h}</h2>
             : b.list ? <ul key={i} style={{margin:"0 0 18px",paddingLeft:22}}>{b.list.map((t,k)=><li key={k} style={{fontSize:"clamp(1rem,1.4vw,1.1rem)",color:C.grayDark,lineHeight:1.8,marginBottom:6}}>{t}</li>)}</ul>
             : <p key={i} style={{fontSize:"clamp(1rem,1.4vw,1.1rem)",color:C.grayDark,lineHeight:1.95,marginBottom:16}}>{b.p}</p>
           )}
@@ -1430,7 +1432,7 @@ function ArticlePage({slug}){
       <AvisosNovedades/>
       <section style={{background:C.ink,padding:"clamp(3.5rem,6vw,5.5rem) clamp(1rem,4vw,2.8rem)"}}>
         <div style={{maxWidth:820,margin:"0 auto",textAlign:"center"}}>
-          <h2 className="b" style={{fontSize:"clamp(1.4rem,2.6vw,2.1rem)",fontWeight:800,color:C.white,marginBottom:14,letterSpacing:"-.01em"}}>¿Necesitas ayuda con tu instalación eléctrica?</h2>
+          <h2 className="b" style={{fontSize:"clamp(1.61rem,2.99vw,2.42rem)",fontWeight:800,color:C.white,marginBottom:14,letterSpacing:"-.01em"}}>¿Necesitas ayuda con tu instalación eléctrica?</h2>
           <p style={{fontSize:15,color:"rgba(255,255,255,.7)",lineHeight:1.8,maxWidth:560,margin:"0 auto 26px"}}>En Nebego estudiamos cada proyecto de forma personalizada para ofrecer una solución segura, eficiente y adaptada a tus necesidades.</p>
           <button onClick={()=>openContacto()} style={{background:C.accent,color:C.white,fontWeight:700,fontSize:14,letterSpacing:".05em",textTransform:"uppercase",padding:"14px 32px",borderRadius:3,border:"none",cursor:"pointer",fontFamily:"inherit",transition:"background .2s"}}
             onMouseEnter={e=>e.currentTarget.style.background="#2E7FD1"}
@@ -1447,14 +1449,14 @@ function BlogContent(){
       <div style={{maxWidth:1240,margin:"0 auto"}}>
         <V>
           <div style={{marginBottom:"clamp(2.5rem,5vw,4rem)"}}>
-            <h1 className="b" style={{fontSize:"clamp(2.4rem,5vw,4rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",lineHeight:1.05,marginBottom:18}}>Blog</h1>
+            <h1 className="b" style={{fontSize:"clamp(2.76rem,5.75vw,4.6rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",lineHeight:1.05,marginBottom:18}}>Blog</h1>
             <p style={{fontSize:"clamp(1rem,1.5vw,1.18rem)",color:C.grayText,lineHeight:1.7,maxWidth:680}}>Lo último que hemos publicado en nuestras redes y las respuestas a las dudas más habituales sobre instalaciones eléctricas.</p>
           </div>
         </V>
         <div className="blog2col" style={{display:"grid",gridTemplateColumns:"minmax(0,1.35fr) minmax(0,1fr)",gap:"clamp(2.5rem,5vw,4.5rem)",alignItems:"start"}}>
           {/* Columna 1: Novedades */}
           <div>
-            <h2 className="b" style={{fontSize:"clamp(1.5rem,2.4vw,2rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",paddingBottom:14,marginBottom:"clamp(1.6rem,3vw,2.2rem)",borderBottom:`3px solid ${C.blue}`}}>Novedades</h2>
+            <h2 className="b" style={{fontSize:"clamp(1.72rem,2.76vw,2.3rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",paddingBottom:14,marginBottom:"clamp(1.6rem,3vw,2.2rem)",borderBottom:`3px solid ${C.blue}`}}>Novedades</h2>
             <div style={{display:"flex",flexDirection:"column",gap:"clamp(2.5rem,4vw,3.5rem)"}}>
               {ARTICULOS.map((p,i)=>(
                 <V key={p.slug}>
@@ -1466,7 +1468,7 @@ function BlogContent(){
                       <span style={{position:"absolute",top:14,left:14,background:C.white,color:C.ink,fontSize:10.5,fontWeight:800,letterSpacing:".09em",textTransform:"uppercase",padding:"6px 11px",borderRadius:2,boxShadow:"0 2px 8px rgba(0,0,0,.12)"}}>{p.category}</span>
                     </div>
                     <div style={{fontSize:12,fontWeight:600,letterSpacing:".1em",color:C.grayText,textTransform:"uppercase",marginBottom:10}}>{p.date}</div>
-                    <h3 className="b" style={{fontSize:"clamp(1.3rem,2vw,1.65rem)",fontWeight:800,color:C.ink,lineHeight:1.25,letterSpacing:"-.01em",marginBottom:12,transition:"color .2s"}}
+                    <h3 className="b" style={{fontSize:"clamp(1.49rem,2.3vw,1.9rem)",fontWeight:800,color:C.ink,lineHeight:1.25,letterSpacing:"-.01em",marginBottom:12,transition:"color .2s"}}
                       onMouseEnter={e=>e.currentTarget.style.color=C.blue}
                       onMouseLeave={e=>e.currentTarget.style.color=C.ink}>{p.title}</h3>
                     <p style={{fontSize:15,color:C.grayText,lineHeight:1.8,marginBottom:16}}>{p.excerpt}</p>
@@ -1481,7 +1483,7 @@ function BlogContent(){
           </div>
           {/* Columna 2: Preguntas frecuentes */}
           <aside id="preguntas" className="blogfaq">
-            <h2 className="b" style={{fontSize:"clamp(1.5rem,2.4vw,2rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",paddingBottom:14,marginBottom:"clamp(1.2rem,2.5vw,1.8rem)",borderBottom:`3px solid ${C.blue}`}}>Preguntas frecuentes</h2>
+            <h2 className="b" style={{fontSize:"clamp(1.72rem,2.76vw,2.3rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",paddingBottom:14,marginBottom:"clamp(1.2rem,2.5vw,1.8rem)",borderBottom:`3px solid ${C.blue}`}}>Preguntas frecuentes</h2>
             {FAQS.map((cat,ci)=>(
               <div key={ci} style={{marginBottom:"clamp(1.8rem,3vw,2.4rem)"}}>
                 <div style={{fontSize:11.5,fontWeight:800,letterSpacing:".12em",color:C.blue,textTransform:"uppercase",marginBottom:6}}>{cat.cat}</div>
@@ -1491,7 +1493,7 @@ function BlogContent(){
               </div>
             ))}
             <div style={{background:C.blueLight,borderRadius:6,padding:"clamp(1.3rem,2.5vw,1.8rem)"}}>
-              <div className="b" style={{fontSize:17,fontWeight:800,color:C.ink,marginBottom:8}}>¿No encuentras tu respuesta?</div>
+              <div className="b" style={{fontSize:19.5,fontWeight:800,color:C.ink,marginBottom:8}}>¿No encuentras tu respuesta?</div>
               <p style={{fontSize:14,color:C.grayText,lineHeight:1.7,marginBottom:16}}>Escríbenos y te contestamos lo antes posible.</p>
               <div style={{display:"flex",gap:10,flexWrap:"wrap"}}>
                 <button onClick={()=>openContacto()} style={{background:C.blue,color:C.white,fontWeight:700,fontSize:13,letterSpacing:".05em",textTransform:"uppercase",padding:"11px 18px",borderRadius:3,border:"none",cursor:"pointer",fontFamily:"inherit"}}>Contactar</button>
@@ -1630,7 +1632,7 @@ function Pilares(){
       <div style={{maxWidth:1280,margin:"0 auto"}}>
         <V>
           <div style={{textAlign:"center",marginBottom:"clamp(2rem,4vw,3.5rem)"}}>
-            <h2 className="b" style={{fontSize:"clamp(1.6rem,2.8vw,2.5rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em"}}>
+            <h2 className="b" style={{fontSize:"clamp(1.84rem,3.22vw,2.88rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em"}}>
               Áreas de actuación
             </h2>
           </div>
@@ -1644,7 +1646,7 @@ function Pilares(){
                 onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-4px)";e.currentTarget.style.boxShadow="0 10px 30px rgba(27,111,191,.14)";e.currentTarget.style.borderColor=C.blueLight}}
                 onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="none";e.currentTarget.style.borderColor=C.grayLight}}>
                 <img src={[IMG.instelec,IMG.telecom,IMG.renov,IMG.recarga][i]} alt={a.t} loading="lazy" style={{width:"100%",aspectRatio:"4 / 3",objectFit:"cover",display:"block",marginBottom:20}}/>
-                <h3 className="b" style={{fontSize:"1.05rem",fontWeight:700,color:C.grayDark,lineHeight:1.35,marginBottom:20,padding:"0 18px",flex:1,display:"flex",alignItems:"center"}}>{a.t}</h3>
+                <h3 className="b" style={{fontSize:"1.21rem",fontWeight:700,color:C.grayDark,lineHeight:1.35,marginBottom:20,padding:"0 18px",flex:1,display:"flex",alignItems:"center"}}>{a.t}</h3>
                 <a {...linkProps(["servicio-electricas","servicio-telecom","servicio-renovables","servicio-recarga"][i])}
                   style={{display:"inline-block",fontSize:12,fontWeight:700,letterSpacing:".04em",background:C.blue,color:C.white,
                     padding:"8px 18px",borderRadius:3,border:"none",cursor:"pointer",fontFamily:"inherit",transition:"background .2s"}}
@@ -1823,7 +1825,7 @@ function ProyectosRelacionados({labels}){
   return (
     <section style={{background:C.white,padding:"0 clamp(1rem,4vw,2.8rem) clamp(4.5rem,7vw,7rem)"}}>
       <div style={{maxWidth:1100,margin:"0 auto"}}>
-        <V><h2 className="b" style={{fontSize:"clamp(1.5rem,2.6vw,2.2rem)",fontWeight:800,color:C.ink,marginBottom:"clamp(1.6rem,3vw,2.4rem)",letterSpacing:"-.02em"}}>Proyectos relacionados</h2></V>
+        <V><h2 className="b" style={{fontSize:"clamp(1.72rem,2.99vw,2.53rem)",fontWeight:800,color:C.ink,marginBottom:"clamp(1.6rem,3vw,2.4rem)",letterSpacing:"-.02em"}}>Proyectos relacionados</h2></V>
         <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(260px,1fr))",gap:"clamp(1.2rem,2.5vw,2rem)"}}>
           {ps.map((p,i)=>(
             <V key={p.label} d={`d${i+1}`}>
@@ -1835,7 +1837,7 @@ function ProyectosRelacionados({labels}){
                   <span style={{position:"absolute",top:12,left:12,background:C.white,color:C.ink,fontSize:10.5,fontWeight:800,letterSpacing:".08em",textTransform:"uppercase",padding:"5px 10px",borderRadius:2}}>{p.tag}</span>
                 </div>
                 <div style={{padding:"18px 20px 20px",display:"flex",flexDirection:"column",flex:1}}>
-                  <h3 className="b" style={{fontSize:"1.08rem",fontWeight:800,color:C.ink,lineHeight:1.3,marginBottom:6}}>{p.label}</h3>
+                  <h3 className="b" style={{fontSize:"1.24rem",fontWeight:800,color:C.ink,lineHeight:1.3,marginBottom:6}}>{p.label}</h3>
                   <div style={{fontSize:13,color:C.grayText,marginBottom:14,flex:1}}>{lugar(p)}</div>
                   <span style={{fontSize:12.5,fontWeight:800,letterSpacing:".08em",color:p.soon?C.grayText:C.blue,textTransform:"uppercase"}}>{p.soon?"Próximamente":"Ver proyecto →"}</span>
                 </div>
@@ -1857,13 +1859,13 @@ function ServiceDetailPage({d}){
         <div style={{maxWidth:1100,margin:"0 auto"}}>
           {(d.secciones || [{titulo:"Qué hacemos",puntos:d.puntos}]).map((sec,si)=>(
             <div key={si} style={{marginTop:si>0?"clamp(2.8rem,5vw,4rem)":0}}>
-              <V><h2 className="b" style={{fontSize:"clamp(1.5rem,2.6vw,2.2rem)",fontWeight:800,color:C.ink,marginBottom:"clamp(1.8rem,4vw,2.8rem)",letterSpacing:"-.02em"}}>{sec.titulo}</h2></V>
+              <V><h2 className="b" style={{fontSize:"clamp(1.72rem,2.99vw,2.53rem)",fontWeight:800,color:C.ink,marginBottom:"clamp(1.8rem,4vw,2.8rem)",letterSpacing:"-.02em"}}>{sec.titulo}</h2></V>
               <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",gap:"40px 52px"}}>
                 {sec.puntos.map((p,i)=>(
                   <V key={i} d={`d${(i%2)+1}`}>
                     <div style={{height:"100%"}}>
                       <div style={{marginBottom:16}}>{svcIcon(p.i)}</div>
-                      <h3 className="b" style={{fontSize:"clamp(1.1rem,1.7vw,1.3rem)",fontWeight:800,color:C.blue,marginBottom:11,letterSpacing:"-.01em"}}>{p.t}</h3>
+                      <h3 className="b" style={{fontSize:"clamp(1.26rem,1.95vw,1.49rem)",fontWeight:800,color:C.blue,marginBottom:11,letterSpacing:"-.01em"}}>{p.t}</h3>
                       <p style={{fontSize:15,color:C.grayText,lineHeight:1.85}}>{p.d}</p>
                     </div>
                   </V>
@@ -1877,7 +1879,7 @@ function ServiceDetailPage({d}){
         <section style={{background:C.offWhite,padding:"clamp(4rem,7vw,6.5rem) clamp(1rem,4vw,2.8rem)",borderTop:`1px solid ${C.grayLight}`}}>
           <div style={{maxWidth:820,margin:"0 auto"}}>
             {d.texto.map((b,i)=> b.h!==undefined
-              ? <h2 key={i} className="b" style={{fontSize:"clamp(1.3rem,2.3vw,1.8rem)",fontWeight:800,color:C.ink,letterSpacing:"-.01em",margin:(i?"clamp(2rem,4vw,2.8rem)":"0")+" 0 14px"}}>{b.h}</h2>
+              ? <h2 key={i} className="b" style={{fontSize:"clamp(1.49rem,2.64vw,2.07rem)",fontWeight:800,color:C.ink,letterSpacing:"-.01em",margin:(i?"clamp(2rem,4vw,2.8rem)":"0")+" 0 14px"}}>{b.h}</h2>
               : b.list ? <ul key={i} style={{margin:"0 0 18px",paddingLeft:22}}>{b.list.map((t,k)=><li key={k} style={{fontSize:16,color:C.grayDark,lineHeight:1.8,marginBottom:8}}>{t}</li>)}</ul>
               : b.ol ? <ol key={i} style={{margin:"0 0 18px",paddingLeft:22}}>{b.ol.map((t,k)=><li key={k} style={{fontSize:16,color:C.grayDark,lineHeight:1.8,marginBottom:8}}>{t}</li>)}</ol>
               : b.links ? <div key={i} style={{marginTop:"clamp(2rem,4vw,2.8rem)",paddingTop:20,borderTop:`1px solid ${C.grayLight}`}}><div style={{fontSize:12,fontWeight:700,letterSpacing:".1em",textTransform:"uppercase",color:C.grayText,marginBottom:10}}>Te puede interesar</div><ul style={{margin:0,paddingLeft:20}}>{b.links.map(([t,pg],k)=><li key={k} style={{marginBottom:6}}><a {...linkProps(pg)} style={{color:C.blue,fontWeight:600,fontSize:15.5,textDecoration:"underline",textUnderlineOffset:3}}>{t}</a></li>)}</ul></div>
@@ -1889,10 +1891,10 @@ function ServiceDetailPage({d}){
       {d.faqs && (
         <section style={{background:C.white,padding:"clamp(4rem,7vw,6.5rem) clamp(1rem,4vw,2.8rem)",borderTop:`1px solid ${C.grayLight}`}}>
           <div style={{maxWidth:820,margin:"0 auto"}}>
-            <h2 className="b" style={{fontSize:"clamp(1.4rem,2.5vw,2rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",marginBottom:"clamp(1.4rem,3vw,2rem)"}}>Preguntas frecuentes sobre {d.faqsSobre||"puntos de recarga"}</h2>
+            <h2 className="b" style={{fontSize:"clamp(1.61rem,2.88vw,2.3rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",marginBottom:"clamp(1.4rem,3vw,2rem)"}}>Preguntas frecuentes sobre {d.faqsSobre||"puntos de recarga"}</h2>
             {d.faqs.map((f,i)=>(
               <div key={i} style={{borderTop:`1px solid ${C.grayLight}`,padding:"20px 0"}}>
-                <h3 className="b" style={{fontSize:"clamp(1rem,1.5vw,1.12rem)",fontWeight:700,color:C.ink,lineHeight:1.4,marginBottom:8}}>{f.q}</h3>
+                <h3 className="b" style={{fontSize:"clamp(1.15rem,1.72vw,1.29rem)",fontWeight:700,color:C.ink,lineHeight:1.4,marginBottom:8}}>{f.q}</h3>
                 <p style={{fontSize:15.5,color:C.grayText,lineHeight:1.85}}>{f.a}</p>
               </div>
             ))}
@@ -1903,12 +1905,12 @@ function ServiceDetailPage({d}){
       {d.acred && d.acred.length>0 && (
         <section style={{background:C.offWhite,padding:"clamp(4.5rem,7vw,7rem) clamp(1rem,4vw,2.8rem)",borderTop:`1px solid ${C.grayLight}`}}>
           <div style={{maxWidth:1100,margin:"0 auto"}}>
-            <V><h2 className="b" style={{fontSize:"clamp(1.4rem,2.4vw,2rem)",fontWeight:800,color:C.ink,textAlign:"center",marginBottom:"clamp(1.5rem,3vw,2.4rem)",letterSpacing:"-.02em"}}>Acreditaciones</h2></V>
+            <V><h2 className="b" style={{fontSize:"clamp(1.61rem,2.76vw,2.3rem)",fontWeight:800,color:C.ink,textAlign:"center",marginBottom:"clamp(1.5rem,3vw,2.4rem)",letterSpacing:"-.02em"}}>Acreditaciones</h2></V>
             <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(210px,1fr))",gap:14,maxWidth:760,margin:"0 auto"}}>
               {d.acred.map((a,i)=>(
                 <V key={i} d={`d${(i%3)+1}`}>
                   <div style={{background:C.white,border:`1px solid ${C.grayLight}`,borderTop:`3px solid ${C.blue}`,borderRadius:4,padding:"22px 20px",height:"100%",textAlign:"center"}}>
-                    <div className="bc" style={{fontSize:"1.4rem",fontWeight:800,color:C.blue}}>{a.n}</div>
+                    <div className="bc" style={{fontSize:"1.61rem",fontWeight:800,color:C.blue}}>{a.n}</div>
                     <div style={{fontSize:12.5,color:C.grayDark,marginTop:7,lineHeight:1.5,fontWeight:500}}>{a.l}</div>
                   </div>
                 </V>
@@ -1921,7 +1923,7 @@ function ServiceDetailPage({d}){
       <section style={{background:C.ink,padding:"clamp(3.5rem,6vw,5.5rem) clamp(1rem,4vw,2.8rem)"}}>
         <div style={{maxWidth:1100,margin:"0 auto",display:"flex",alignItems:"center",justifyContent:"space-between",gap:"clamp(1.5rem,4vw,3rem)",flexWrap:"wrap"}}>
           <div>
-            <h2 className="b" style={{fontSize:"clamp(1.3rem,2.4vw,1.9rem)",fontWeight:800,color:C.white,marginBottom:8,letterSpacing:"-.01em"}}>¿Quiere ver ejemplos reales?</h2>
+            <h2 className="b" style={{fontSize:"clamp(1.49rem,2.76vw,2.18rem)",fontWeight:800,color:C.white,marginBottom:8,letterSpacing:"-.01em"}}>¿Quiere ver ejemplos reales?</h2>
             <p style={{fontSize:15,color:"rgba(255,255,255,.6)",lineHeight:1.7,maxWidth:460}}>Consulte algunas de las instalaciones que hemos ejecutado.</p>
           </div>
           <a {...linkProps("proyectos")}
@@ -1982,7 +1984,7 @@ function Intro(){
     <section id="empresa" style={{background:C.white,padding:"clamp(5rem,9vw,9rem) clamp(1rem,4vw,2.8rem)"}}>
       <div style={{maxWidth:1120,margin:"0 auto",display:"grid",gridTemplateColumns:"1fr 1fr",gap:"clamp(2rem,4vw,4rem)",alignItems:"center"}} className="dcol">
         <V c="revL">
-          <h2 className="bc" style={{fontSize:"clamp(2rem,4.4vw,3.7rem)",fontWeight:800,color:C.ink,lineHeight:1.1,letterSpacing:"-.02em",marginBottom:20}}>
+          <h2 className="bc" style={{fontSize:"clamp(2.3rem,5.06vw,4.25rem)",fontWeight:800,color:C.ink,lineHeight:1.1,letterSpacing:"-.02em",marginBottom:20}}>
             Desde el año <span style={{color:C.blue}}>2000</span>,<br/>apasionados con tu proyecto.
           </h2>
           <p style={{fontSize:"clamp(.98rem,1.4vw,1.12rem)",color:C.grayText,lineHeight:1.85,maxWidth:480}}>
@@ -2022,7 +2024,7 @@ function NovedadesPreview(){
         <V>
           <div style={{textAlign:"center",marginBottom:"clamp(2.5rem,5vw,4rem)"}}>
             <div style={{fontSize:12,fontWeight:800,letterSpacing:".16em",color:C.blue,textTransform:"uppercase",marginBottom:14}}>Novedades</div>
-            <h2 className="b" style={{fontSize:"clamp(1.8rem,3.4vw,2.8rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",marginBottom:16}}>Lo último de Nebego</h2>
+            <h2 className="b" style={{fontSize:"clamp(2.07rem,3.91vw,3.22rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",marginBottom:16}}>Lo último de Nebego</h2>
             <p style={{fontSize:15,color:C.grayText,lineHeight:1.75,maxWidth:600,margin:"0 auto"}}>Lo último de nuestras obras, ayudas, consejos y el día a día del equipo, tal como lo contamos en LinkedIn e Instagram.</p>
           </div>
         </V>
@@ -2037,7 +2039,7 @@ function NovedadesPreview(){
                   <span style={{position:"absolute",top:14,left:14,background:C.white,color:C.ink,fontSize:10.5,fontWeight:800,letterSpacing:".08em",textTransform:"uppercase",padding:"6px 11px",borderRadius:2,boxShadow:"0 2px 8px rgba(0,0,0,.12)"}}>{p.category}</span>
                 </div>
                 <div style={{fontSize:11.5,fontWeight:600,letterSpacing:".1em",color:C.grayText,textTransform:"uppercase",marginBottom:10}}>{p.date}</div>
-                <h3 className="b" style={{fontSize:"1.15rem",fontWeight:800,color:C.ink,lineHeight:1.3,letterSpacing:"-.01em",marginBottom:11,transition:"color .2s"}}
+                <h3 className="b" style={{fontSize:"1.32rem",fontWeight:800,color:C.ink,lineHeight:1.3,letterSpacing:"-.01em",marginBottom:11,transition:"color .2s"}}
                   onMouseEnter={e=>e.currentTarget.style.color=C.blue}
                   onMouseLeave={e=>e.currentTarget.style.color=C.ink}>{p.title}</h3>
                 <p style={{fontSize:14,color:C.grayText,lineHeight:1.75,marginBottom:16,flex:1}}>{p.excerpt}</p>
@@ -2068,7 +2070,7 @@ function FaqItem({q,a}){
   return (
     <div style={{borderBottom:`1px solid ${C.grayLight}`}}>
       <button onClick={()=>setOpen(!open)} style={{width:"100%",display:"flex",alignItems:"center",justifyContent:"space-between",gap:16,padding:"clamp(17px,2.4vw,23px) 2px",background:"none",border:"none",cursor:"pointer",fontFamily:"inherit",textAlign:"left"}}>
-        <span className="b" style={{fontSize:"clamp(1rem,1.55vw,1.15rem)",fontWeight:700,color:open?C.blue:C.ink,lineHeight:1.4,transition:"color .2s"}}>{q}</span>
+        <span className="b" style={{fontSize:"clamp(1.15rem,1.78vw,1.32rem)",fontWeight:700,color:open?C.blue:C.ink,lineHeight:1.4,transition:"color .2s"}}>{q}</span>
         <span style={{flexShrink:0,width:28,height:28,borderRadius:"50%",background:open?C.blue:C.blueLight,display:"flex",alignItems:"center",justifyContent:"center",transition:"background .2s"}}>
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d={open?"M2 6h8":"M6 2v8M2 6h8"} stroke={open?"#fff":C.blue} strokeWidth="1.9" strokeLinecap="round"/></svg>
         </span>
@@ -2111,7 +2113,7 @@ function FAQsPage(){
     <>
       <section style={{background:C.white,padding:"clamp(7rem,11vw,9rem) clamp(1rem,4vw,2.8rem) clamp(1.5rem,3vw,2.5rem)"}}>
         <div style={{maxWidth:900,margin:"0 auto"}}>
-          <h1 className="b" style={{fontSize:"clamp(2.4rem,5vw,4rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",lineHeight:1.05,marginBottom:18}}>Preguntas frecuentes</h1>
+          <h1 className="b" style={{fontSize:"clamp(2.76rem,5.75vw,4.6rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",lineHeight:1.05,marginBottom:18}}>Preguntas frecuentes</h1>
           <p style={{fontSize:"clamp(1rem,1.5vw,1.18rem)",color:C.grayText,lineHeight:1.7,maxWidth:680}}>Resolvemos las dudas más habituales sobre instalaciones eléctricas, recarga de vehículo eléctrico, eficiencia energética y el trabajo de Nebego.</p>
         </div>
       </section>
@@ -2119,7 +2121,7 @@ function FAQsPage(){
         <div style={{maxWidth:900,margin:"0 auto"}}>
           {FAQS.map((cat,ci)=>(
             <div key={ci} style={{marginBottom:ci<FAQS.length-1?"clamp(3rem,5vw,4.5rem)":0}}>
-              <V><h2 className="b" style={{fontSize:"clamp(1.4rem,2.4vw,2rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",marginBottom:"clamp(1rem,2vw,1.6rem)"}}>{cat.cat}</h2></V>
+              <V><h2 className="b" style={{fontSize:"clamp(1.61rem,2.76vw,2.3rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",marginBottom:"clamp(1rem,2vw,1.6rem)"}}>{cat.cat}</h2></V>
               <div style={{borderTop:`1px solid ${C.grayLight}`}}>
                 {cat.items.map((it,ii)=><FaqItem key={ii} q={it.q} a={it.a}/>)}
               </div>
@@ -2152,7 +2154,7 @@ function ComoTrabajamos(){
       <div style={{position:"relative",zIndex:1,maxWidth:1180,margin:"0 auto"}}>
         <V>
           <div style={{textAlign:"center",marginBottom:"clamp(3rem,6vw,5rem)"}}>
-            <h2 className="b" style={{fontSize:"clamp(1.9rem,3.6vw,3rem)",fontWeight:800,color:C.white,letterSpacing:"-.02em",lineHeight:1.1,marginBottom:18}}>Lo que hace un instalador eléctrico</h2>
+            <h2 className="b" style={{fontSize:"clamp(2.18rem,4.14vw,3.45rem)",fontWeight:800,color:C.white,letterSpacing:"-.02em",lineHeight:1.1,marginBottom:18}}>Lo que hace un instalador eléctrico</h2>
             <p style={{fontSize:"clamp(1rem,1.5vw,1.15rem)",color:"rgba(255,255,255,.7)",lineHeight:1.7,maxWidth:640,margin:"0 auto"}}>Seis etapas que garantizan excelencia de principio a fin.</p>
           </div>
         </V>
@@ -2160,8 +2162,8 @@ function ComoTrabajamos(){
           {fases.map((f,i)=>(
             <V key={i} d={`d${(i%3)+1}`}>
               <div style={{height:"100%"}}>
-                <div className="b" style={{fontSize:"clamp(3.2rem,5vw,4.5rem)",fontWeight:800,color:"rgba(255,255,255,.1)",lineHeight:1,marginBottom:8}}>{f.n}</div>
-                <h3 className="b" style={{fontSize:"clamp(1.15rem,1.8vw,1.4rem)",fontWeight:700,color:C.white,marginBottom:12,letterSpacing:"-.01em"}}>{f.t}</h3>
+                <div className="b" style={{fontSize:"clamp(3.68rem,5.75vw,5.17rem)",fontWeight:800,color:"rgba(255,255,255,.1)",lineHeight:1,marginBottom:8}}>{f.n}</div>
+                <h3 className="b" style={{fontSize:"clamp(1.32rem,2.07vw,1.61rem)",fontWeight:700,color:C.white,marginBottom:12,letterSpacing:"-.01em"}}>{f.t}</h3>
                 <p style={{fontSize:14.5,color:"rgba(255,255,255,.62)",lineHeight:1.85}}>{f.d}</p>
               </div>
             </V>
@@ -2206,6 +2208,25 @@ const OBRAS_MAPA = [
   // "Puntos de recarga — Ayuntamiento de Pamplona": sin ubicación confirmada, no sale en el mapa.
 ];
 
+// Otros pueblos donde ha trabajado Nebego (sacado del LISTADO OBRAS 2024-2026). Sin ficha de proyecto:
+// el punto solo dice el pueblo, sin cliente ni dirección. Coordenadas aproximadas (centro del pueblo).
+const OTROS_SITIOS = [
+  {lugar:"Huarte",lat:42.8306,lng:-1.5917},{lugar:"Burlada",lat:42.8256,lng:-1.6164},{lugar:"Ansoáin",lat:42.8339,lng:-1.6400},
+  {lugar:"Barañáin",lat:42.8057,lng:-1.6789},{lugar:"Zizur Mayor",lat:42.7889,lng:-1.6908},{lugar:"Cendea de Cizur",lat:42.7790,lng:-1.7100},
+  {lugar:"Oricáin (Ezkabarte)",lat:42.8575,lng:-1.6236},{lugar:"Ostiz",lat:42.8990,lng:-1.6090},{lugar:"Larraintzar (Ultzama)",lat:42.9470,lng:-1.6620},
+  {lugar:"Gorraiz",lat:42.8215,lng:-1.5867},{lugar:"Olaz",lat:42.8170,lng:-1.5900},{lugar:"Ardanaz",lat:42.8106,lng:-1.5689},
+  {lugar:"Egüés",lat:42.8195,lng:-1.5520},{lugar:"Alzuza",lat:42.8256,lng:-1.5528},{lugar:"Badostáin",lat:42.8022,lng:-1.5939},
+  {lugar:"Labiano",lat:42.7722,lng:-1.5560},{lugar:"Tajonar",lat:42.7781,lng:-1.6042},{lugar:"Cordovilla",lat:42.7850,lng:-1.6300},
+  {lugar:"Salinas de Pamplona",lat:42.7738,lng:-1.6849},{lugar:"Noáin",lat:42.7597,lng:-1.6339},{lugar:"Imárcoain",lat:42.7330,lng:-1.6180},
+  {lugar:"Beriáin",lat:42.7333,lng:-1.6417},{lugar:"Yárnoz",lat:42.7270,lng:-1.5860},{lugar:"Tiebas",lat:42.7039,lng:-1.6264},
+  {lugar:"Urroz-Villa",lat:42.7764,lng:-1.4642},{lugar:"Zuasti",lat:42.8633,lng:-1.7316},{lugar:"Etxauri",lat:42.7917,lng:-1.8175},
+  {lugar:"Legarda",lat:42.7111,lng:-1.7681},{lugar:"Obanos",lat:42.6797,lng:-1.7997},{lugar:"Puente la Reina",lat:42.6719,lng:-1.8147},
+  {lugar:"Villatuerta",lat:42.6597,lng:-1.9947},{lugar:"Estella",lat:42.6714,lng:-2.0306},{lugar:"Arróniz",lat:42.5875,lng:-2.0939},
+  {lugar:"Los Arcos",lat:42.5683,lng:-2.1919},{lugar:"Lárraga",lat:42.5594,lng:-1.8494},{lugar:"Lodosa",lat:42.4228,lng:-2.0775},
+  {lugar:"Caparroso",lat:42.3417,lng:-1.6489},{lugar:"Tudela",lat:42.0617,lng:-1.6067},{lugar:"Javier",lat:42.5907,lng:-1.2150},
+  {lugar:"Liédena",lat:42.6200,lng:-1.2700},{lugar:"Leitza",lat:43.0789,lng:-1.9178},
+];
+
 function abrirObra(label){ window.__abrirObra=label; go("proyectos"); }
 
 function MapaVisita(){
@@ -2219,11 +2240,17 @@ function MapaVisita(){
     map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
     const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
     const comarca=[], todas=[];
+    const enComarca=(la,ln)=>la>42.68&&la<42.96&&ln>-1.76&&ln<-1.44;
+    OTROS_SITIOS.forEach(o=>{
+      const m=L.circleMarker([o.lat,o.lng],{radius:5,color:"#6E8BFF",weight:2,fillColor:"#FFFFFF",fillOpacity:.95,className:"nbotro"}).addTo(map);
+      m.bindTooltip('<div class="nbtip"><small>Hemos trabajado en</small><b>'+esc(o.lugar)+'</b></div>',{direction:"top",offset:[0,-6]});
+      todas.push([o.lat,o.lng]); if(enComarca(o.lat,o.lng)) comarca.push([o.lat,o.lng]);
+    });
     OBRAS_MAPA.forEach(o=>{
       const m=L.circleMarker([o.lat,o.lng],{radius:8,color:"#fff",weight:2,fillColor:"#6E8BFF",fillOpacity:.95}).addTo(map);
       m.bindTooltip('<div class="nbtip"><small>Obra en '+esc(o.lugar)+'</small><b>'+esc(o.label)+'</b><em>Ver proyecto →</em></div>',{direction:"top",offset:[0,-8]});
       m.on("click",()=>abrirObra(o.label));
-      todas.push([o.lat,o.lng]); if(o.lat>42.6) comarca.push([o.lat,o.lng]);
+      todas.push([o.lat,o.lng]); if(enComarca(o.lat,o.lng)) comarca.push([o.lat,o.lng]);
     });
     const naveIcon=L.divIcon({className:"",html:'<div class="nbpin"><span></span>Nebego</div>',iconSize:[0,0]});
     L.marker([NAVE.lat,NAVE.lng],{icon:naveIcon,zIndexOffset:1000}).addTo(map).bindTooltip("Nave y oficinas de Nebego",{direction:"top",offset:[0,-14]});
@@ -2255,7 +2282,7 @@ function VenAConocernos(){
     <section id="visitanos" style={{background:"#1C3266",padding:"clamp(4.5rem,8vw,7rem) clamp(1rem,4vw,2.8rem)"}}>
       <div style={{maxWidth:1120,margin:"0 auto"}}>
         <V>
-          <h2 className="b" style={{fontSize:"clamp(2.6rem,8vw,6.2rem)",fontWeight:800,color:C.white,textAlign:"center",letterSpacing:"-.035em",lineHeight:1,marginBottom:"clamp(1.2rem,2.5vw,1.8rem)"}}>Ven a conocernos</h2>
+          <h2 className="b" style={{fontSize:"clamp(2.99rem,9.2vw,7.13rem)",fontWeight:800,color:C.white,textAlign:"center",letterSpacing:"-.035em",lineHeight:1,marginBottom:"clamp(1.2rem,2.5vw,1.8rem)"}}>Ven a conocernos</h2>
           <p style={{fontSize:"clamp(.98rem,1.4vw,1.08rem)",color:"rgba(255,255,255,.78)",textAlign:"center",lineHeight:1.7,maxWidth:520,margin:"0 auto clamp(2.2rem,4vw,3.2rem)"}}>Nuestra nave y oficinas están en el polígono de Mutilva Baja, junto a Pamplona. Escríbenos por WhatsApp y te atendemos.</p>
         </V>
         <V>
@@ -2276,6 +2303,7 @@ function VenAConocernos(){
               <div style={{...item,borderBottom:"1px solid rgba(255,255,255,.18)"}}>
                 <div style={lbl}>Obras</div>
                 <div style={val}>Pincha en los puntos azules del mapa para ver cada obra</div>
+                <div style={{fontSize:13,opacity:.75,marginTop:6,lineHeight:1.5}}>Los puntos blancos son otros pueblos de Navarra donde hemos trabajado.</div>
                 <a {...linkProps("proyectos")} style={lnk}>Ver proyectos</a>
               </div>
             </div>
@@ -2325,7 +2353,7 @@ function Equipo(){
       <div style={{maxWidth:1180,margin:"0 auto"}}>
         <V>
           <div style={{textAlign:"center",marginBottom:"clamp(2.2rem,4.5vw,3.4rem)"}}>
-            <h1 className="b" style={{fontSize:"clamp(2.4rem,5vw,4rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",lineHeight:1.05,marginBottom:14}}>Quiénes somos</h1>
+            <h1 className="b" style={{fontSize:"clamp(2.76rem,5.75vw,4.6rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",lineHeight:1.05,marginBottom:14}}>Quiénes somos</h1>
             <p style={{fontSize:"clamp(1rem,1.5vw,1.12rem)",color:C.grayText,lineHeight:1.7,maxWidth:620,margin:"0 auto"}}>Una empresa familiar: las personas que están detrás de Nebego.</p>
           </div>
         </V>
@@ -2335,14 +2363,14 @@ function Equipo(){
               <article style={{background:C.white,borderRadius:10,padding:"clamp(1.2rem,2vw,1.7rem)",height:"100%",display:"flex",flexDirection:"column"}}>
                 <img src={p.foto} alt={p.nombre} loading="lazy" style={{width:"100%",aspectRatio:"1 / 1",objectFit:"cover",borderRadius:8,display:"block",marginBottom:16}}/>
                 <div style={{fontSize:11.5,color:C.grayText,fontWeight:600,marginBottom:4}}>{p.cargo}</div>
-                <h3 className="b" style={{fontSize:"clamp(1.45rem,2.2vw,1.85rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",paddingBottom:14,borderBottom:`1px solid ${C.grayLight}`}}>{p.nombre}</h3>
+                <h3 className="b" style={{fontSize:"clamp(1.67rem,2.53vw,2.13rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",paddingBottom:14,borderBottom:`1px solid ${C.grayLight}`}}>{p.nombre}</h3>
                 {p.formacion && <div style={{padding:"16px 0",borderBottom:`1px solid ${C.grayLight}`}}>
                   <div style={{fontSize:11,fontWeight:700,letterSpacing:".1em",color:C.blue,textTransform:"uppercase",marginBottom:6}}>Formación</div>
-                  <div className="b" style={{fontSize:"clamp(1.35rem,2vw,1.7rem)",fontWeight:800,color:"#1C3266",lineHeight:1.1,letterSpacing:"-.02em"}}>{p.formacion.t}</div>
+                  <div className="b" style={{fontSize:"clamp(1.55rem,2.3vw,1.95rem)",fontWeight:800,color:"#1C3266",lineHeight:1.1,letterSpacing:"-.02em"}}>{p.formacion.t}</div>
                   <div style={{fontSize:13,color:C.grayText,marginTop:4}}>{p.formacion.d}</div>
                 </div>}
                 {p.cifra && <div style={{display:"flex",alignItems:"center",gap:14,padding:"16px 0",borderBottom:`1px solid ${C.grayLight}`}}>
-                  <div className="b" style={{fontSize:"clamp(2.2rem,3.4vw,2.9rem)",fontWeight:800,color:"#1C3266",lineHeight:1,letterSpacing:"-.03em"}}>{p.cifra}</div>
+                  <div className="b" style={{fontSize:"clamp(2.53rem,3.91vw,3.33rem)",fontWeight:800,color:"#1C3266",lineHeight:1,letterSpacing:"-.03em"}}>{p.cifra}</div>
                   <div style={{fontSize:12.5,color:C.grayText,lineHeight:1.45,maxWidth:170}}>{p.cifraTxt}</div>
                 </div>}
                 <ul style={{listStyle:"none",padding:"16px 0 0",margin:0,flex:1}}>
@@ -2368,7 +2396,7 @@ function MisionVision(){
       <div style={{maxWidth:900,margin:"0 auto"}}>
         <V>
           <div style={{textAlign:"center",marginBottom:"clamp(2.5rem,5vw,3.8rem)"}}>
-            <h2 className="b" style={{fontSize:"clamp(1.9rem,3.4vw,3rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",marginBottom:16}}>Misión - Visión</h2>
+            <h2 className="b" style={{fontSize:"clamp(2.18rem,3.91vw,3.45rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",marginBottom:16}}>Misión - Visión</h2>
             <p style={{fontSize:"clamp(1rem,1.5vw,1.15rem)",color:C.grayText,lineHeight:1.7,maxWidth:620,margin:"0 auto"}}>Lo que guía nuestro trabajo, desde la planificación hasta la entrega final.</p>
           </div>
         </V>
@@ -2415,7 +2443,7 @@ function ServiciosPage(){
     <>
       <section style={{background:C.white,padding:"clamp(7rem,11vw,9rem) clamp(1rem,4vw,2.8rem) clamp(1.5rem,3vw,2.5rem)"}}>
         <div style={{maxWidth:1280,margin:"0 auto"}}>
-          <h1 className="b" style={{fontSize:"clamp(2.4rem,5vw,4rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",lineHeight:1.05,marginBottom:18}}>Nuestras áreas</h1>
+          <h1 className="b" style={{fontSize:"clamp(2.76rem,5.75vw,4.6rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",lineHeight:1.05,marginBottom:18}}>Nuestras áreas</h1>
           <p style={{fontSize:"clamp(1rem,1.5vw,1.18rem)",color:C.grayText,lineHeight:1.7,maxWidth:660}}>Desarrollamos cada proyecto desde la planificación hasta la puesta en marcha, garantizando instalaciones seguras y eficientes.</p>
         </div>
       </section>
@@ -2430,7 +2458,7 @@ function ProyectosPage(){
     <>
       <section style={{background:C.white,padding:"clamp(7rem,11vw,9rem) clamp(1rem,4vw,2.8rem) clamp(1.5rem,3vw,2.5rem)"}}>
         <div style={{maxWidth:1280,margin:"0 auto"}}>
-          <h1 className="b" style={{fontSize:"clamp(2.4rem,5vw,4rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",lineHeight:1.05,marginBottom:18}}>Nuestros proyectos</h1>
+          <h1 className="b" style={{fontSize:"clamp(2.76rem,5.75vw,4.6rem)",fontWeight:800,color:C.ink,letterSpacing:"-.02em",lineHeight:1.05,marginBottom:18}}>Nuestros proyectos</h1>
           <p style={{fontSize:"clamp(1rem,1.5vw,1.18rem)",color:C.grayText,lineHeight:1.7,maxWidth:660}}>Nuestra satisfacción nace de un trabajo bien hecho.</p>
         </div>
       </section>
@@ -2456,7 +2484,7 @@ function BlogPage(){
       <AvisosNovedades/>
       <section style={{background:C.blueLight,padding:"clamp(3.5rem,6vw,5.5rem) clamp(1rem,4vw,2.8rem)"}}>
         <div style={{maxWidth:900,margin:"0 auto",textAlign:"center"}}>
-          <h2 className="b" style={{fontSize:"clamp(1.5rem,2.8vw,2.3rem)",fontWeight:800,color:C.ink,lineHeight:1.2,marginBottom:14,letterSpacing:"-.02em"}}>¿Necesitas asesoramiento para tu instalación eléctrica?</h2>
+          <h2 className="b" style={{fontSize:"clamp(1.72rem,3.22vw,2.64rem)",fontWeight:800,color:C.ink,lineHeight:1.2,marginBottom:14,letterSpacing:"-.02em"}}>¿Necesitas asesoramiento para tu instalación eléctrica?</h2>
           <p style={{fontSize:15,color:C.grayText,lineHeight:1.8,maxWidth:560,margin:"0 auto 26px"}}>Nuestro equipo puede ayudarte a estudiar tu caso y ofrecerte la solución más adecuada.</p>
           <button onClick={()=>openContacto()} style={{background:C.blue,color:C.white,fontWeight:700,fontSize:14,letterSpacing:".05em",textTransform:"uppercase",padding:"14px 32px",borderRadius:3,border:"none",cursor:"pointer",fontFamily:"inherit",transition:"background .2s"}}
             onMouseEnter={e=>e.currentTarget.style.background=C.blueDark}
