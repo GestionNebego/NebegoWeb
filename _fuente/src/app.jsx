@@ -177,6 +177,21 @@ input,textarea{font-family:'Inter',sans-serif;outline:none;border:none;backgroun
 .nbmap .leaflet-control-attribution a{color:#fff}
 .nbmap path.leaflet-interactive{cursor:pointer}
 .nbmap path.nbotro{cursor:default}
+.nbpop .leaflet-popup-content-wrapper{padding:0;border-radius:10px;overflow:hidden}
+.nbpop .leaflet-popup-content{margin:0;width:280px!important;font-family:'Inter',sans-serif}
+.nbpop a.leaflet-popup-close-button{color:#fff;background:rgba(0,0,0,.45);border-radius:50%;width:26px;height:26px;line-height:24px;top:8px;right:8px;z-index:3}
+.nbpop-fotos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:140px;background:#e8eef5}
+.nbpop-fotos::-webkit-scrollbar{display:none}
+.nbpop-fotos img{flex:0 0 100%;width:100%;height:140px;object-fit:cover;scroll-snap-align:start;display:block}
+.nbpop-nav{display:flex;align-items:center;justify-content:space-between;padding:6px 10px 0}
+.nbpop-nav button{width:32px;height:32px;border:none;border-radius:50%;background:#EEF0F3;color:#1A2332;font-size:20px;line-height:1;cursor:pointer}
+.nbpop-nav span{display:flex;gap:6px}.nbpop-nav i{width:7px;height:7px;border-radius:50%;background:#C4CAD4;display:block}.nbpop-nav i.on{background:#1B6FBF}
+.nbpop-tx{padding:6px 16px 16px;color:#1A2332}
+.nbpop-tx b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:24px;font-weight:800;line-height:1.1;margin-bottom:6px}
+.nbpop-tx p{margin:0 0 4px!important;font-size:13px;line-height:1.45;color:#3A4553}
+.nbpop-tx a.nbpop-btn{display:block;margin-top:12px;background:#1B6FBF;color:#fff!important;text-align:center;font-weight:700;font-size:14px;padding:11px 0;border-radius:4px}
+.nbpop-tx a.nbpop-btn:hover{background:#145299}
+.nbmarker-click{cursor:pointer}
 .nbmap{position:relative;z-index:0;isolation:isolate}
 @media(min-width:901px){.blogfaq{position:sticky;top:110px;max-height:calc(100vh - 130px);overflow-y:auto;padding-right:6px}}@media(max-width:900px){.blog2col{grid-template-columns:1fr!important}}
 @media(max-width:900px){.eqgrid{grid-template-columns:1fr 1fr!important}}@media(max-width:600px){.eqgrid{grid-template-columns:1fr!important}}
@@ -399,6 +414,9 @@ function Services(){
     {t:"Mantenimiento y revisiones",img:imgNovRevision,
       icon:(<svg {...ic}><path d="M24 6 9 12v11c0 9.5 6.4 16.6 15 19 8.6-2.4 15-9.5 15-19V12Z"/><path d="m17.5 24 4.5 4.5 8.5-9"/></svg>),
       d:"Mantenimiento de instalaciones eléctricas y placas solares, preparación de la inspección periódica de garajes y comunidades, alumbrado de emergencia, boletines, certificados y memorias técnicas."},
+    {t:"Averías",img:"assets/averias-furgoneta.jpg",
+      icon:(<svg {...ic}><path d="M26 5 13 27h10l-3 16 15-23H25Z"/></svg>),
+      d:"Reparamos averías eléctricas en viviendas, comunidades, comercios y naves: diferencial que salta, falta de luz, cuadros que se calientan, zonas comunes y puntos de recarga."},
   ];
   return (
     <section id="servicios" style={{background:C.white,padding:"clamp(5rem,9vw,9rem) clamp(1rem,4vw,2.8rem)",borderTop:`1px solid ${C.grayLight}`}}>
@@ -416,7 +434,7 @@ function Services(){
                 <div style={{marginBottom:11}}>{a.icon}</div>
                 <h3 className="b" style={{fontSize:"1.38rem",fontWeight:700,color:C.blue,lineHeight:1.25,marginBottom:12,letterSpacing:"-.01em"}}>{a.t}</h3>
                 <p style={{fontSize:13.5,color:C.grayText,lineHeight:1.8,marginBottom:20,flex:1}}>{a.d}</p>
-                <a {...linkProps(["servicio-electricas","servicio-telecom","servicio-renovables","servicio-recarga","servicio-mantenimiento"][i])}
+                <a {...linkProps(["servicio-electricas","servicio-telecom","servicio-renovables","servicio-recarga","servicio-mantenimiento","servicio-averias"][i])}
                   style={{display:"inline-block",alignSelf:"flex-start",fontSize:12,fontWeight:700,letterSpacing:".04em",background:C.blue,color:C.white,
                     padding:"9px 20px",borderRadius:3,border:"none",cursor:"pointer",fontFamily:"inherit",transition:"background .2s"}}
                   onMouseEnter={e=>e.currentTarget.style.background=C.blueDark}
@@ -1131,7 +1149,7 @@ function Nav({route,light}){
   );
 }
 
-function PageHero({tag,title,subtitle,img}){
+function PageHero({tag,title,subtitle,img,extra}){
   return (
     <section style={{position:"relative",minHeight:"clamp(320px,46vh,460px)",display:"flex",alignItems:"center",overflow:"hidden"}}>
       <img src={img||IMG.cabecera} alt={title}
@@ -1146,6 +1164,7 @@ function PageHero({tag,title,subtitle,img}){
         </div>)}
         <h1 className="bc" style={{fontSize:"clamp(2.42rem,5.75vw,4.14rem)",fontWeight:800,lineHeight:1.06,color:C.white,marginBottom:subtitle?16:0,letterSpacing:"-.01em"}}>{title}</h1>
         {subtitle&&<p style={{fontSize:"clamp(.95rem,1.5vw,1.1rem)",color:"rgba(255,255,255,.85)",lineHeight:1.7,maxWidth:580,fontWeight:300}}>{subtitle}</p>}
+        {extra}
       </div>
     </section>
   );
@@ -1626,6 +1645,7 @@ function Pilares(){
     {t:"Puntos de recarga de vehículo eléctrico", icon:(
       <svg {...ic}><rect x="13" y="5" width="18" height="38" rx="2.5"/><path d="M13 14h18"/><path d="M24 19 20 28h4l-2 8"/><path d="M31 13h3a2 2 0 0 1 2 2v8a2.5 2.5 0 0 0 5 0v-6"/></svg>
     )},
+    {t:"Averías", icon:null},
   ];
   return (
     <section id="servicios" style={{background:C.offWhite,padding:"clamp(5rem,9vw,9rem) clamp(1rem,4vw,2.8rem)",borderTop:`1px solid ${C.grayLight}`}}>
@@ -1645,9 +1665,9 @@ function Pilares(){
                 transition:"transform .25s,box-shadow .25s,border-color .25s"}}
                 onMouseEnter={e=>{e.currentTarget.style.transform="translateY(-4px)";e.currentTarget.style.boxShadow="0 10px 30px rgba(27,111,191,.14)";e.currentTarget.style.borderColor=C.blueLight}}
                 onMouseLeave={e=>{e.currentTarget.style.transform="none";e.currentTarget.style.boxShadow="none";e.currentTarget.style.borderColor=C.grayLight}}>
-                <img src={[IMG.instelec,IMG.telecom,IMG.renov,IMG.recarga][i]} alt={a.t} loading="lazy" style={{width:"100%",aspectRatio:"4 / 3",objectFit:"cover",display:"block",marginBottom:20}}/>
+                <img src={[IMG.instelec,IMG.telecom,IMG.renov,IMG.recarga,"assets/averias-furgoneta.jpg"][i]} alt={a.t} loading="lazy" style={{width:"100%",aspectRatio:"4 / 3",objectFit:"cover",display:"block",marginBottom:20}}/>
                 <h3 className="b" style={{fontSize:"1.21rem",fontWeight:700,color:C.grayDark,lineHeight:1.35,marginBottom:20,padding:"0 18px",flex:1,display:"flex",alignItems:"center"}}>{a.t}</h3>
-                <a {...linkProps(["servicio-electricas","servicio-telecom","servicio-renovables","servicio-recarga"][i])}
+                <a {...linkProps(["servicio-electricas","servicio-telecom","servicio-renovables","servicio-recarga","servicio-averias"][i])}
                   style={{display:"inline-block",fontSize:12,fontWeight:700,letterSpacing:".04em",background:C.blue,color:C.white,
                     padding:"8px 18px",borderRadius:3,border:"none",cursor:"pointer",fontFamily:"inherit",transition:"background .2s"}}
                   onMouseEnter={e=>e.currentTarget.style.background=C.blueDark}
@@ -1773,6 +1793,43 @@ const SVC={
       {n:"IBTE 0273",l:"Instalador eléctrico autorizado — legalización de la instalación"},
     ],
   },
+  "servicio-averias":{
+    nombre:"Averías eléctricas en Pamplona y Navarra", img:"assets/averias-furgoneta.jpg", llamada:true,
+    intro:"¿Salta el diferencial, te has quedado sin luz en parte de la casa o el cuadro huele a quemado? Localizamos la avería, te explicamos qué pasa y lo dejamos funcionando. Viviendas, comunidades, comercios y empresas.",
+    secciones:[{titulo:"Qué averías resolvemos",puntos:[
+      {i:"shield",t:"Salta el diferencial o el general",d:"Buscamos qué aparato o qué circuito lo provoca y lo arreglamos, para que deje de saltar."},
+      {i:"bulb",t:"Sin luz en parte de la casa o del local",d:"Enchufes que no dan corriente, luces que no encienden o una zona entera apagada."},
+      {i:"panel",t:"Cuadros eléctricos",d:"Cuadros que se calientan, huelen a quemado o tienen protecciones viejas. Los reparamos o los cambiamos."},
+      {i:"building",t:"Zonas comunes de comunidades",d:"Portal, escaleras, garaje, luces de emergencia y videoporteros."},
+      {i:"flame",t:"Locales, hostelería y naves",d:"Averías en maquinaria, hornos, cortinas de calor, alumbrado de nave o cuadros de fuerza."},
+      {i:"battery",t:"Puntos de recarga",d:"Cargadores que no cargan, que hacen saltar las protecciones o que dan error."},
+    ]}],
+    texto:[
+      {h:"Cómo trabajamos"},
+      {ol:["Nos llamas o nos escribes por WhatsApp. Si puedes, mándanos una foto del cuadro o de lo que falla.","Te decimos si es urgente y cuándo podemos ir.","Localizamos la avería y te explicamos qué pasa antes de arreglar nada.","Lo dejamos funcionando. Si la instalación necesita algo más, te pasamos presupuesto aparte."]},
+      {h:"Qué hacer mientras llegamos"},
+      {list:["Si huele a quemado, sale humo o algo está muy caliente, baja el interruptor general y no toques nada más.","Si salta el diferencial, no lo subas una y otra vez. Desenchufa los aparatos, súbelo y ve enchufándolos de uno en uno: así se suele ver cuál es el culpable.","Si se ha ido la luz en toda la calle o en todo el edificio, probablemente es un corte de la distribuidora. Su teléfono de averías viene en tu factura de la luz.","No abras el cuadro ni toques cables si no sabes lo que haces."]},
+      {h:"Para comunidades y administradores de fincas"},
+      {p:"Atendemos averías en las zonas comunes: portal, escaleras, garaje, alumbrado de emergencia y videoporteros. Si las averías se repiten, lo normal es que la instalación necesite una revisión: podemos proponerte un plan de mantenimiento para evitar sustos."},
+      {h:"¿Averías que se repiten?"},
+      {p:"Cuando algo falla una y otra vez, suele haber un problema de fondo: protecciones antiguas, una instalación que se ha quedado pequeña o una conexión en mal estado. Con un mantenimiento periódico se detecta antes de que deje de funcionar."},
+      {links:[["Mantenimiento y revisiones","servicio-mantenimiento"],["Instalaciones eléctricas","servicio-electricas"],["Puntos de recarga","servicio-recarga"],["Preguntas frecuentes","preguntas-frecuentes"]]},
+    ],
+    faqsSobre:"averías",
+    faqs:[
+      {q:"¿Atendéis urgencias por la tarde o en fin de semana?",a:"No. Atendemos de lunes a viernes, de 8:00 a 16:00. Si nos escribes por WhatsApp fuera de ese horario, te contestamos en cuanto abramos."},
+      {q:"¿Cuánto cuesta arreglar una avería?",a:"Depende de lo que sea. Antes de empezar te decimos el precio, y si hay que cambiar algo más de lo previsto te lo consultamos antes."},
+      {q:"¿Qué os mando para que lo veáis antes?",a:"Una foto del cuadro eléctrico, otra de lo que falla y una explicación corta: qué pasa, desde cuándo y si salta algún interruptor. Con eso podemos orientarte y llevar el material adecuado."},
+      {q:"Si hay que cambiar el cuadro, ¿os encargáis del boletín?",a:"Sí. Si la reparación lo necesita, hacemos el certificado de instalación (boletín) y lo tramitamos en Industria."},
+      {q:"¿En qué zona trabajáis?",a:"En Pamplona y su comarca y en toda Navarra."},
+    ],
+    asunto:"Averías",
+    contactoTitulo:"Cuéntanos qué avería tienes",
+    contactoIntro:"Dinos qué pasa, dónde está y cómo podemos llamarte. Si es urgente, mejor llámanos al 948 236 434.",
+    acred:[
+      {n:"IBTE 0273",l:"Instalador autorizado de Baja Tensión"},
+    ],
+  },
   "servicio-mantenimiento":{
     nombre:"Mantenimiento y revisiones de instalaciones eléctricas y fotovoltaicas en Navarra", img:imgNovRevision,
     intro:"Una instalación revisada falla menos, gasta menos y pasa las inspecciones sin sustos. Mantenemos instalaciones eléctricas y fotovoltaicas de comunidades de vecinos, empresas y viviendas en Pamplona y toda Navarra.",
@@ -1798,7 +1855,7 @@ const SVC={
       {ol:["Visitamos la instalación y vemos qué necesita.","Te proponemos un plan de revisiones con su periodicidad.","Hacemos las revisiones y te dejamos un informe claro, sin tecnicismos.","Si aparece una avería, la atendemos y te pasamos presupuesto antes de cambiar nada."]},
       {h:"Para comunidades de vecinos y administradores de fincas"},
       {p:"Un único interlocutor para la electricidad, el alumbrado de emergencia, la inspección periódica del garaje y los puntos de recarga. Informes que se pueden presentar en junta y avisos con tiempo antes de cada revisión."},
-      {links:[["Instalaciones eléctricas","servicio-electricas"],["Placas solares y autoconsumo","servicio-renovables"],["Puntos de recarga","servicio-recarga"],["Preguntas frecuentes","preguntas-frecuentes"]]},
+      {links:[["Averías","servicio-averias"],["Instalaciones eléctricas","servicio-electricas"],["Placas solares y autoconsumo","servicio-renovables"],["Puntos de recarga","servicio-recarga"],["Preguntas frecuentes","preguntas-frecuentes"]]},
     ],
     asunto:"Mantenimiento",
     contactoTitulo:"¿Qué revisiones necesita tu instalación?",
@@ -1850,11 +1907,25 @@ function ProyectosRelacionados({labels}){
   );
 }
 
+// Botones grandes de llamada y WhatsApp (cabecera de la página de averías)
+function BotonesAveria(){
+  const b={display:"inline-flex",alignItems:"center",justifyContent:"center",gap:10,minHeight:52,padding:"0 26px",borderRadius:4,fontWeight:700,fontSize:16,color:"#fff",textDecoration:"none"};
+  return (
+    <div style={{marginTop:26}}>
+      <div style={{display:"flex",flexWrap:"wrap",gap:12}}>
+        <a href="tel:+34948236434" style={{...b,background:C.blue}}><IcoPhone/> Llamar 948 236 434</a>
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener" style={{...b,background:"#1FA855"}}><IcoChat size={20}/> WhatsApp 628 366 907</a>
+      </div>
+      <p style={{fontSize:13.5,color:"rgba(255,255,255,.8)",marginTop:12}}>Lunes a viernes, de 8:00 a 16:00. Fuera de ese horario, déjanos un WhatsApp y te contestamos en cuanto abramos.</p>
+    </div>
+  );
+}
+
 function ServiceDetailPage({d}){
   const key=Object.keys(SVC).find(k=>SVC[k]===d);
   return (
     <>
-      <PageHero tag="Servicios" title={d.nombre} subtitle={d.intro} img={d.img}/>
+      <PageHero tag="Servicios" title={d.nombre} subtitle={d.intro} img={d.img} extra={d.llamada?<BotonesAveria/>:null}/>
       <section style={{background:C.white,padding:"clamp(5rem,8vw,8rem) clamp(1rem,4vw,2.8rem)"}}>
         <div style={{maxWidth:1100,margin:"0 auto"}}>
           {(d.secciones || [{titulo:"Qué hacemos",puntos:d.puntos}]).map((sec,si)=>(
@@ -1941,6 +2012,7 @@ function TelecomPage(){ return <ServiceDetailPage d={SVC["servicio-telecom"]}/>;
 function RenovablesPage(){ return <ServiceDetailPage d={SVC["servicio-renovables"]}/>; }
 function RecargaPage(){ return <ServiceDetailPage d={SVC["servicio-recarga"]}/>; }
 function MantenimientoPage(){ return <ServiceDetailPage d={SVC["servicio-mantenimiento"]}/>; }
+function AveriasPage(){ return <ServiceDetailPage d={SVC["servicio-averias"]}/>; }
 
 // Vídeo de la nave (generado con Kling a partir de la foto): se abre la persiana y sale la furgoneta.
 // Kling recortó la foto (arriba y a la izquierda), así que el vídeo se coloca encima de la foto completa,
@@ -2208,7 +2280,7 @@ const OBRAS_MAPA = [
   // "Puntos de recarga — Ayuntamiento de Pamplona": sin ubicación confirmada, no sale en el mapa.
 ];
 
-// Otros pueblos donde ha trabajado Nebego (sacado del LISTADO OBRAS 2024-2026). Sin ficha de proyecto:
+// Otros sitios donde ha trabajado Nebego (sacado del LISTADO OBRAS 2024-2026). Sin ficha de proyecto:
 // el punto solo dice el pueblo, sin cliente ni dirección. Coordenadas aproximadas (centro del pueblo).
 const OTROS_SITIOS = [
   {lugar:"Huarte",lat:42.8306,lng:-1.5917},{lugar:"Burlada",lat:42.8256,lng:-1.6164},{lugar:"Ansoáin",lat:42.8339,lng:-1.6400},
@@ -2225,6 +2297,8 @@ const OTROS_SITIOS = [
   {lugar:"Los Arcos",lat:42.5683,lng:-2.1919},{lugar:"Lárraga",lat:42.5594,lng:-1.8494},{lugar:"Lodosa",lat:42.4228,lng:-2.0775},
   {lugar:"Caparroso",lat:42.3417,lng:-1.6489},{lugar:"Tudela",lat:42.0617,lng:-1.6067},{lugar:"Javier",lat:42.5907,lng:-1.2150},
   {lugar:"Liédena",lat:42.6200,lng:-1.2700},{lugar:"Leitza",lat:43.0789,lng:-1.9178},
+  // Fuera de Navarra (obras confirmadas)
+  {lugar:"Donostia (Gipuzkoa)",lat:43.3128,lng:-1.9750},{lugar:"Logroño (La Rioja)",lat:42.4650,lng:-2.4480},{lugar:"Calahorra (La Rioja)",lat:42.3050,lng:-1.9650},
 ];
 
 function abrirObra(label){ window.__abrirObra=label; go("proyectos"); }
@@ -2253,13 +2327,30 @@ function MapaVisita(){
       todas.push([o.lat,o.lng]); if(enComarca(o.lat,o.lng)) comarca.push([o.lat,o.lng]);
     });
     const naveIcon=L.divIcon({className:"",html:'<div class="nbpin"><span></span>Nebego</div>',iconSize:[0,0]});
-    L.marker([NAVE.lat,NAVE.lng],{icon:naveIcon,zIndexOffset:1000}).addTo(map).bindTooltip("Nave y oficinas de Nebego",{direction:"top",offset:[0,-14]});
+    const naveFotos=[[imgNave,"Nave y oficinas de Nebego en Mutilva"],["assets/nave-oficina.jpg","Oficinas de Nebego en Mutilva"],["assets/nave-taller.jpg","Equipo de Nebego revisando un cuadro eléctrico en el taller de la nave"]];
+    const naveHtml='<div class="nbpop-in"><div class="nbpop-fotos">'+naveFotos.map(([s,a])=>'<img src="'+s+'" alt="'+esc(a)+'" loading="lazy">').join('')+'</div>'
+      +'<div class="nbpop-nav"><button type="button" data-d="-1" aria-label="Foto anterior">‹</button><span>'+naveFotos.map((_,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</span><button type="button" data-d="1" aria-label="Foto siguiente">›</button></div>'
+      +'<div class="nbpop-tx"><b>Ven a conocernos</b><p>'+esc(DIRECCION)+'</p><p>Lunes a viernes, de 8:00 a 16:00</p>'
+      +'<a class="nbpop-btn" href="'+COMO_LLEGAR+'" target="_blank" rel="noopener">Cómo llegar →</a></div></div>';
+    const nave=L.marker([NAVE.lat,NAVE.lng],{icon:naveIcon,zIndexOffset:1000}).addTo(map);
+    nave.bindTooltip("Nave y oficinas de Nebego · pincha para ver",{direction:"top",offset:[0,-14]});
+    nave.bindPopup(naveHtml,{className:"nbpop",maxWidth:300,minWidth:260,offset:[0,-10],autoPanPaddingTopLeft:[12,56],autoPanPaddingBottomRight:[12,12]});
+    nave.on("popupopen",e=>{
+      nave.closeTooltip();
+      const box=e.popup.getElement(); const row=box.querySelector(".nbpop-fotos"); const dots=[...box.querySelectorAll(".nbpop-nav i")];
+      const actual=()=>Math.round(row.scrollLeft/row.clientWidth);
+      const marca=()=>dots.forEach((d,i)=>d.classList.toggle("on",i===actual()));
+      row.addEventListener("scroll",marca,{passive:true});
+      box.querySelectorAll(".nbpop-nav button").forEach(b=>b.onclick=()=>{
+        const n=(actual()+Number(b.dataset.d)+dots.length)%dots.length; row.scrollTo({left:n*row.clientWidth,behavior:"smooth"});
+      });
+    });
     comarca.push([NAVE.lat,NAVE.lng]); todas.push([NAVE.lat,NAVE.lng]);
     map.fitBounds(comarca,{padding:[28,28]});
     // Botones para cambiar de vista
     const Vista=L.Control.extend({onAdd(){
       const d=L.DomUtil.create("div","nbviews");
-      d.innerHTML='<button type="button" data-v="c" class="on">Pamplona y comarca</button><button type="button" data-v="t">Toda Navarra</button>';
+      d.innerHTML='<button type="button" data-v="c" class="on">Pamplona y comarca</button><button type="button" data-v="t">Todas las obras</button>';
       L.DomEvent.disableClickPropagation(d);
       d.querySelectorAll("button").forEach(bt=>bt.onclick=()=>{
         d.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===bt));
@@ -2270,7 +2361,7 @@ function MapaVisita(){
     new Vista({position:"topright"}).addTo(map);
     return ()=>map.remove();
   },[]);
-  return <div ref={ref} className="nbmap" role="img" aria-label="Mapa con la nave de Nebego en Mutilva y las obras destacadas en Navarra" style={{width:"100%",height:"100%",minHeight:380,borderRadius:8,overflow:"hidden",background:"#1d2b45"}}/>;
+  return <div ref={ref} className="nbmap" role="img" aria-label="Mapa con la nave de Nebego en Mutilva y los sitios donde hemos trabajado" style={{width:"100%",height:"100%",minHeight:440,borderRadius:8,overflow:"hidden",background:"#1d2b45"}}/>;
 }
 
 function VenAConocernos(){
@@ -2287,7 +2378,7 @@ function VenAConocernos(){
         </V>
         <V>
           <div style={{display:"grid",gridTemplateColumns:"1.45fr 1fr",gap:"clamp(1.8rem,3.5vw,2.6rem)",alignItems:"stretch"}} className="dcol">
-            <div style={{minHeight:380}}><MapaVisita/></div>
+            <div style={{minHeight:440}}><MapaVisita/></div>
             <div>
               <div style={item}>
                 <div style={lbl}>Nave y oficinas</div>
@@ -2303,7 +2394,7 @@ function VenAConocernos(){
               <div style={{...item,borderBottom:"1px solid rgba(255,255,255,.18)"}}>
                 <div style={lbl}>Obras</div>
                 <div style={val}>Pincha en los puntos azules del mapa para ver cada obra</div>
-                <div style={{fontSize:13,opacity:.75,marginTop:6,lineHeight:1.5}}>Los puntos blancos son otros pueblos de Navarra donde hemos trabajado.</div>
+                <div style={{fontSize:13,color:"rgba(255,255,255,.72)",marginTop:6,marginBottom:10,lineHeight:1.5}}>Los puntos blancos son otros sitios donde hemos trabajado. Pincha en "Nebego" para ver nuestra nave.</div>
                 <a {...linkProps("proyectos")} style={lnk}>Ver proyectos</a>
               </div>
             </div>
@@ -2519,6 +2610,7 @@ const META_DEF={
   "servicio-telecom":["Telecomunicaciones e infraestructuras | Nebego","Instalaciones de telecomunicaciones, redes de datos y antenas para edificios, empresas y comunidades en Navarra."],
   "servicio-renovables":["Energía solar fotovoltaica y autoconsumo | Nebego","Instalaciones de placas solares y autoconsumo para viviendas, comunidades y empresas en Navarra, con su legalización y mantenimiento."],
   "servicio-recarga":["Puntos de recarga en garajes comunitarios, Navarra | Nebego","Instalamos y legalizamos puntos de recarga de coche eléctrico en garajes comunitarios, viviendas y empresas de Pamplona y Navarra. Pide presupuesto."],
+  "servicio-averias":["Averías eléctricas en Pamplona y Navarra | Nebego","Reparamos averías eléctricas en viviendas, comunidades, comercios y empresas de Pamplona y Navarra: diferencial que salta, cuadros, falta de luz, zonas comunes y puntos de recarga."],
   "servicio-mantenimiento":["Mantenimiento eléctrico y fotovoltaico en Navarra | Nebego","Mantenimiento y revisiones de instalaciones eléctricas y placas solares en Pamplona y Navarra. Preparamos la inspección periódica de garajes y comunidades."],
 };
 function routeMeta(r){
@@ -2605,7 +2697,7 @@ function ContactModal(){
 
 function NebegoWeb(){
   const route=useRoute();
-  const pages={inicio:HomePage,nosotros:NosotrosPage,servicios:ServiciosPage,proyectos:ProyectosPage,empleo:EmpleoPage,blog:BlogPage,legal:LegalPage,"servicio-electricas":ElectricasPage,"servicio-telecom":TelecomPage,"servicio-renovables":RenovablesPage,"servicio-recarga":RecargaPage,"servicio-mantenimiento":MantenimientoPage,"preguntas-frecuentes":FAQsPage};
+  const pages={inicio:HomePage,nosotros:NosotrosPage,servicios:ServiciosPage,proyectos:ProyectosPage,empleo:EmpleoPage,blog:BlogPage,legal:LegalPage,"servicio-electricas":ElectricasPage,"servicio-telecom":TelecomPage,"servicio-renovables":RenovablesPage,"servicio-recarga":RecargaPage,"servicio-mantenimiento":MantenimientoPage,"servicio-averias":AveriasPage,"preguntas-frecuentes":FAQsPage};
   const isArt=route.indexOf("novedades/")===0;
   const Page=pages[route]||HomePage;
   return (
